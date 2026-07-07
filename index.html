@@ -187,103 +187,6 @@
             background: #f0f9ff;
             border-color: #bae6fd;
         }
-        #progress-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #0284c7, #0369a1);
-            width: 0%;
-            z-index: 9998;
-            transition: width 0.1s ease-out;
-        }
-        /* Custom styles for badge system */
-        .badge {
-            background: rgba(240, 246, 255, 0.9);
-            color: #0284c7;
-            font-size: 0.65rem;
-            font-weight: 700;
-            padding: 0.3rem 0.9rem;
-            border-radius: 40px;
-            letter-spacing: 0.03em;
-            display: inline-block;
-            margin: 0.15rem 0.25rem;
-            text-transform: uppercase;
-            border: 1px solid rgba(14, 165, 233, 0.15);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .badge:hover {
-            background: #0284c7;
-            color: white;
-            border-color: #0284c7;
-            transform: scale(1.05);
-        }
-        /* Specific Tool Category Colors (Strictly Blue Theme) */
-        .tool-card {
-            border-radius: 24px;
-            padding: 1.5rem;
-            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.02);
-            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-            border: 1px solid rgba(226, 232, 240, 0.8);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-        .tool-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px -15px rgba(2, 132, 199, 0.08);
-        }
-        .tool-card .icon-wrapper {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1rem;
-            font-size: 1.25rem;
-            color: white;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-        .tool-card .tools {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.35rem;
-            margin-top: 0.75rem;
-        }
-        .tool-card .tools span {
-            background: rgba(255, 255, 255, 0.8);
-            color: #334155;
-            font-size: 0.65rem;
-            font-weight: 700;
-            padding: 0.2rem 0.75rem;
-            border-radius: 40px;
-            border: 1px solid rgba(226, 232, 240, 0.8);
-            text-transform: uppercase;
-            transition: all 0.2s;
-            cursor: default;
-        }
-        .tool-card .tools span:hover {
-            background: #0284c7;
-            color: white;
-            border-color: #0284c7;
-        }
-        .tool-card.bg-1 { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-color: #bae6fd; }
-        .tool-card.bg-1 .icon-wrapper { background: #0284c7; }
-        .tool-card.bg-2 { background: linear-gradient(135deg, #f0f9ff 0%, #bae6fd 100%); border-color: #7dd3fc; }
-        .tool-card.bg-2 .icon-wrapper { background: #0369a1; }
-        .tool-card.bg-3 { background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%); border-color: #bcccdc; }
-        .tool-card.bg-3 .icon-wrapper { background: #1e3a8a; }
-        .tool-card.bg-4 { background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; }
-        .tool-card.bg-4 .icon-wrapper { background: #1d4ed8; }
-        .tool-card.bg-5 { background: linear-gradient(135deg, #f0f9ff 0%, #bae6fd 100%); border-color: #7dd3fc; }
-        .tool-card.bg-5 .icon-wrapper { background: #0284c7; }
-        .tool-card.bg-6 { background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%); border-color: #94a3b8; }
-        .tool-card.bg-6 .icon-wrapper { background: #475569; }
-        .tool-card.bg-7 { background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%); border-color: #99f6e4; }
-        .tool-card.bg-7 .icon-wrapper { background: #0086c7; }
     </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col antialiased relative overflow-x-hidden selection:bg-brand-500/20">
@@ -291,7 +194,7 @@
     <!-- PROGRESS BAR -->
     <div id="progress-bar"></div>
 
-    <!-- DECORATIVE LIGHT PASTEL FLOATING ORBS & GRID BACKGROUND (Carte Blanche Premium Layout - All Blues) -->
+    <!-- DECORATIVE LIGHT PASTEL FLOATING ORBS & GRID BACKGROUND (Carte Blanche Premium Layout) -->
     <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none no-print">
         <!-- Radial Dot Grid Pattern -->
         <div class="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:28px_24px] opacity-40"></div>
@@ -336,28 +239,18 @@
             <!-- LEFT COLUMN: PROFILE CARD & CORES DETAILS -->
             <div id="sidebar-panel" class="lg:col-span-4 space-y-8 transition-all duration-500 transform opacity-100 translate-x-0">
                 
-                <!-- Profile / Hero Block -->
+                <!-- Profile / Hero Block (Fidèlement figé, aucun bouton ni interactivité d'édition) -->
                 <div class="bg-white/95 rounded-3xl p-6 shadow-premium border border-slate-100 text-center relative overflow-hidden transition-all duration-300 group hover:shadow-premium-hover">
                     <!-- Real Premium cover photo from Canva - Completely static -->
-                    <img src="https://media.canva.com/v2/image-resize/format:PNG/height:630/quality:100/uri:ifs%3A%2F%2FM%2Fcb542884-b1bd-476b-9316-5a7fb6de44e6/watermark:F/width:1920?csig=AAAAAAAAAAAAAAAAAAAAAPF8fCiYi_UJ6dDA42LmH58u_NuKQgBb-6sFeY6cmYV0&exp=1783427909&osig=AAAAAAAAAAAAAAAAAAAAAO9w2EqtygLBRRoofTvfnCDeqZF8y-EHlhztRiiO9ZDT&signer=media-rpc&x-canva-quality=screen_3x" class="absolute top-0 left-0 w-full h-36 object-cover opacity-90" alt="Couverture Technologique de Mahery">
+                    <img src="https://i.imgur.com/1ST7ObC.png" class="absolute top-0 left-0 w-full h-36 object-cover opacity-90" alt="Couverture Technologique de Mahery">
                     <div class="absolute top-0 left-0 w-full h-36 bg-gradient-to-b from-transparent via-transparent to-white"></div>
-                    
-                    <div class="absolute top-2 right-2 no-print z-10">
-                        <span class="px-2 py-0.5 text-[9px] font-bold text-brand-600 bg-white/95 rounded-md shadow-sm border border-slate-100">PROFIL IA</span>
-                    </div>
 
-                    <!-- Editable Photo Container - Sized to w-48 h-48 for high impact portrait representation -->
-                    <div class="relative w-48 h-48 mx-auto mt-12 mb-4 group/photo cursor-pointer z-10" onclick="document.getElementById('photo-input').click()" title="Cliquez pour importer une autre photo">
+                    <!-- Photo Container - Sized to w-48 h-48 with precise vertical alignment to prevent head cutting (Figé) -->
+                    <div class="relative w-48 h-48 mx-auto mt-12 mb-4 z-10">
                         <div class="w-full h-full rounded-full overflow-hidden border-4 border-white shadow-xl relative bg-slate-50 flex items-center justify-center">
                             <!-- Real beautiful portrait cropped exactly center-top to showcase complete hair -->
-                            <img id="profile-img" src="https://media.canva.com/v2/image-resize/format:PNG/height:800/quality:100/uri:ifs%3A%2F%2FM%2F768bdb71-568e-46fa-b7a0-68cbab689fcd/watermark:F/width:532?csig=AAAAAAAAAAAAAAAAAAAAAM3qWTHbH0g1B4VvqNJVjMAaJiAPHhoqyzyT6afx-Rbe&exp=1783429394&osig=AAAAAAAAAAAAAAAAAAAAADImvud7oNcAWOmGxoNumxQer5dsDpqFgLkuNFVBy6Mt&signer=media-rpc&x-canva-quality=screen" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400';" alt="Mahery RANDRIAMASY" class="w-full h-full object-cover" style="object-position: center 7%;">
-                            <!-- Overlay to edit photo -->
-                            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover/photo:opacity-100 flex flex-col items-center justify-center transition-all duration-200 z-20">
-                                <i data-lucide="camera" class="w-6 h-6 text-white mb-1 animate-pulse"></i>
-                                <span class="text-[10px] text-white font-bold uppercase tracking-wider">Changer de photo</span>
-                            </div>
+                            <img id="profile-img" src="https://i.imgur.com/OCKNJVC.jpeg" alt="Mahery RANDRIAMASY" class="w-full h-full object-cover" style="object-position: center 8%;">
                         </div>
-                        <input type="file" id="photo-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
                     </div>
 
                     <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Mahery RANDRIAMASY</h1>
@@ -376,8 +269,8 @@
                     <div class="mt-8 border-t border-slate-100 pt-6 space-y-3 text-left">
                         <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer group/item" onclick="copyValue('+261 34 38 288 50', 'Numéro de téléphone copié !')">
                             <div class="flex items-center space-x-3 text-sm text-slate-600">
-                                <div class="p-2 rounded-lg bg-slate-100 text-brand-500">
-                                    <i data-lucide="phone" class="w-4 h-4"></i>
+                                <div class="p-2 rounded-lg bg-slate-100 text-brand-50">
+                                    <i data-lucide="phone" class="w-4 h-4 text-brand-500"></i>
                                 </div>
                                 <span class="font-semibold text-slate-700">+261 34 38 288 50</span>
                             </div>
@@ -386,8 +279,8 @@
                         
                         <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer group/item" onclick="copyValue('randriammaherisoa@gmail.com', 'Adresse e-mail copiée !')">
                             <div class="flex items-center space-x-3 text-sm text-slate-600">
-                                <div class="p-2 rounded-lg bg-slate-100 text-brand-500">
-                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                <div class="p-2 rounded-lg bg-slate-100 text-brand-50">
+                                    <i data-lucide="mail" class="w-4 h-4 text-brand-500"></i>
                                 </div>
                                 <span class="font-semibold text-slate-700 truncate max-w-[190px]">randriammaherisoa@gmail.com</span>
                             </div>
@@ -396,8 +289,8 @@
 
                         <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition">
                             <div class="flex items-center space-x-3 text-sm text-slate-600">
-                                <div class="p-2 rounded-lg bg-slate-100 text-brand-500">
-                                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                <div class="p-2 rounded-lg bg-slate-100 text-brand-50">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-brand-500"></i>
                                 </div>
                                 <span class="font-semibold text-slate-700">Anjanahary - Antananarivo</span>
                             </div>
@@ -405,8 +298,8 @@
 
                         <a href="https://www.linkedin.com/in/randriamasy-mahery/" target="_blank" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition group/item">
                             <div class="flex items-center space-x-3 text-sm text-slate-600">
-                                <div class="p-2 rounded-lg bg-slate-100 text-brand-500">
-                                    <i class="fa-brands fa-linkedin text-base"></i>
+                                <div class="p-2 rounded-lg bg-slate-100 text-brand-50">
+                                    <i class="fa-brands fa-linkedin text-base text-brand-500"></i>
                                 </div>
                                 <span class="font-semibold text-brand-600">Mahery RANDRIAMASY</span>
                             </div>
@@ -414,17 +307,14 @@
                         </a>
                     </div>
 
-                    <!-- QR CODE (Mise à jour avec la version officielle de votre profil LinkedIn) -->
+                    <!-- QR CODE (Mise à jour avec la version officielle de votre QR Code Canva) -->
                     <div class="mt-8 border-t border-slate-100 pt-6">
                         <div class="flex flex-col items-center justify-center p-4 rounded-2xl bg-slate-50 border border-slate-100">
                             <img id="qr-code" src="https://media.canva.com/v2/image-resize/format:PNG/height:800/quality:100/uri:ifs%3A%2F%2FM%2F03472a62-4eb4-4a57-abde-4eab36494d0b/watermark:F/width:800?csig=AAAAAAAAAAAAAAAAAAAAALIOeU0RjYx9zIlUVvUblvzb138p_tDWxpJwsZ2aYsz4&exp=1783430697&osig=AAAAAAAAAAAAAAAAAAAAAFjyIuA_Qq3cs8B0pXqjcPdh6qDW9Q4MZMGptbyFY2Q2&signer=media-rpc&x-canva-quality=screen" alt="QR Code LinkedIn Mahery" class="w-28 h-28 rounded-lg shadow-sm border border-slate-100">
                             <div class="mt-3 text-center">
-                                <p class="text-[10px] uppercase tracking-wider font-extrabold text-slate-400 flex items-center justify-center gap-1">
-                                    <i data-lucide="scan" class="w-3 h-3"></i> QR Code Officiel
+                                <p class="text-[10px] uppercase tracking-wider font-extrabold text-slate-500 flex items-center justify-center gap-1.5">
+                                    <i data-lucide="scan" class="w-3.5 h-3.5 text-brand-500"></i> Scannez pour accéder à mes réalisations
                                 </p>
-                                <button onclick="changeQrCodeLink()" class="no-print mt-1.5 text-xs text-brand-600 hover:text-brand-700 font-semibold flex items-center justify-center gap-1 mx-auto hover:underline">
-                                    <i data-lucide="edit-3" class="w-3 h-3"></i> Modifier l'URL
-                                </button>
                             </div>
                         </div>
                     </div>
@@ -530,7 +420,7 @@
                     </div>
                 </div>
 
-                <!-- NEW: Premium Soft Skills Section to beautifully fill space below the tools -->
+                <!-- Qualités Humaines & Atouts Section -->
                 <div class="bg-white/95 rounded-3xl p-6 shadow-premium border border-slate-100">
                     <h3 class="text-base font-extrabold text-slate-900 flex items-center space-x-2 mb-4">
                         <i data-lucide="award" class="w-5 h-5 text-brand-500"></i>
@@ -619,7 +509,7 @@
                             <div class="dot"></div>
                             <div class="date">Octobre 2023 - Octobre 2025</div>
                             <h3 class="text-lg font-black text-slate-900 leading-tight">Chargé Marketing et communication digitale</h3>
-                            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">eTech Consulting</p>
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">eTech Consulting</p>
                             <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
                                 Conception opérationnelle des campagnes inbound d'attraction, newsletters, workflows n8n et gestion sémantique SEO.
                             </p>
@@ -630,7 +520,7 @@
                             <div class="dot"></div>
                             <div class="date">Octobre 2021 - Octobre 2023</div>
                             <h3 class="text-lg font-black text-slate-900 leading-tight">Content Manager & Copywriter</h3>
-                            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">eTech Consulting</p>
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">eTech Consulting</p>
                             <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
                                 Conception éditoriale, OnePagers, lead magnets et rédaction sémantique optimisée.
                             </p>
@@ -641,7 +531,7 @@
                             <div class="dot"></div>
                             <div class="date">Juillet 2021 - Septembre 2021</div>
                             <h3 class="text-lg font-black text-slate-900 leading-tight">Opérateur de découpage magazines</h3>
-                            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">MI-Kiry Outsourcing</p>
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">MI-Kiry Outsourcing</p>
                         </div>
 
                         <!-- Job 5 -->
@@ -649,7 +539,7 @@
                             <div class="dot"></div>
                             <div class="date">Janvier 2021 - Juin 2021</div>
                             <h3 class="text-lg font-black text-slate-900 leading-tight">Rédacteur WEB</h3>
-                            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">MI-Kiry Outsourcing</p>
+                            <p class="text-xs font-bold text-slate-505 uppercase tracking-wider mt-1">MI-Kiry Outsourcing</p>
                         </div>
                     </div>
                 </div>
@@ -678,7 +568,7 @@
                                     <li>Veille stratégique sur les secteurs cibles</li>
                                     <li>Campagnes inbound : payantes ou organiques avec processus d'automatisation n8n</li>
                                     <li>Campagnes mailing automatisées (Contenu, Intégration, Base de données et Suivi KPIs)</li>
-                                    <li>Référencement SEO & Campagnes SEA (Google ADS, LinkedinADS, ...)</li>
+                                    <li>Référencement SEO & Campagnes SEA (Google ADS, LinkedIn Ads, ...)</li>
                                     <li>Création Landing page / Site web (Création contenu et Intégration)</li>
                                     <li>
                                         Création Lead Magnet :
@@ -760,11 +650,11 @@
                     </div>
                 </div>
 
-                <!-- NEW & PREMIUM CHATBOT INTEGRATION (Fond clair permanent et design "SaaS" haut de gamme) -->
+                <!-- NEW & PREMIUM CHATBOT INTEGRATION -->
                 <div class="no-print bg-white text-slate-800 rounded-3xl p-6 md:p-8 shadow-2xl relative overflow-hidden border border-slate-200">
                     <!-- Subtle clean decorative grid and shapes -->
                     <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl"></div>
-                    <div class="absolute -left-20 -top-20 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl"></div>
+                    <div class="absolute -left-20 -top-20 w-80 h-80 bg-axian-500/5 rounded-full blur-3xl"></div>
 
                     <!-- Chat Header with Controls -->
                     <div class="relative z-10 flex items-center justify-between pb-4 border-b border-slate-100">
@@ -891,75 +781,10 @@
                 contentPanel.classList.replace('lg:col-span-12', 'lg:col-span-8');
                 focusText.textContent = "Mode Concentré";
                 focusToggleBtn.classList.replace('bg-brand-100', 'bg-slate-100/80');
-                focusToggleBtn.classList.replace('text-brand-700', 'text-slate-650');
+                focusToggleBtn.classList.replace('text-brand-700', 'text-slate-655');
                 showToast("Profil restauré.");
             }
         });
-
-        // Photo Upload Handler (Using localStorage with active compression and try/catch guard to prevent QuotaExceededError)
-        if (localStorage.getItem('mahery-profile-photo')) {
-            document.getElementById('profile-img').src = localStorage.getItem('mahery-profile-photo');
-        }
-
-        function handlePhotoUpload(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const img = new Image();
-                    img.onload = function() {
-                        const canvas = document.createElement('canvas');
-                        const ctx = canvas.getContext('2d');
-                        const maxSize = 300;
-                        let width = img.width;
-                        let height = img.height;
-                        let srcX = 0;
-                        let srcY = 0;
-                        let srcSize = Math.min(width, height);
-                        
-                        if (width > height) {
-                            srcX = (width - height) / 2;
-                        } else {
-                            srcY = (height - width) / 2;
-                        }
-                        
-                        canvas.width = maxSize;
-                        canvas.height = maxSize;
-                        ctx.drawImage(img, srcX, srcY, srcSize, srcSize, 0, 0, maxSize, maxSize);
-                        
-                        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.7);
-                        document.getElementById('profile-img').src = compressedDataUrl;
-                        
-                        try {
-                            localStorage.setItem('mahery-profile-photo', compressedDataUrl);
-                            showToast("Votre photo de profil a été importée et optimisée !");
-                        } catch (storageError) {
-                            console.error("Storage error:", storageError);
-                            showToast("Photo importée temporairement (Mémoire saturée).");
-                        }
-                    };
-                    img.src = e.target.result;
-                };
-                reader.readAsDataURL(file);
-            }
-        }
-
-        // QR Code customize Link
-        let currentLinkedInUrl = "https://www.linkedin.com/in/randriamasy-mahery/";
-        if (localStorage.getItem('mahery-linkedin-link')) {
-            currentLinkedInUrl = localStorage.getItem('mahery-linkedin-link');
-            document.getElementById('qr-code').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(currentLinkedInUrl)}&color=0284c7`;
-        }
-
-        function changeQrCodeLink() {
-            const newUrl = prompt("Entrez l'URL de votre choix pour le QR code :", currentLinkedInUrl);
-            if (newUrl) {
-                currentLinkedInUrl = newUrl;
-                localStorage.setItem('mahery-linkedin-link', newUrl);
-                document.getElementById('qr-code').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(newUrl)}&color=0284c7`;
-                showToast("Lien du QR Code mis à jour avec succès !");
-            }
-        }
 
         // Clipboard Copy Action
         function copyValue(text, message) {
@@ -1078,7 +903,7 @@
                 case 'performance-commerciale':
                     return `**Son accompagnement en performance commerciale :**\n\n- Création de supports de prospection percutants (OnePager, supports d'offres personnalisés).\n- Rédaction de wordings de prospection par mail et séquences de relance.\n- Collecte, qualification et enrichissement de bases de données de prospects (Apollo, Lusha, Kaspr).`;
                 case 'outils-predilection':
-                    return `**Ses outils et logiciels de prédilection :**\n\n- **IA** : ChatGPT, Claude, Perplexity, Gemini, Deepseek, Qwen.ai.\n- **Design & Web** : Canva Pro, Photoshop, Illustrator, Figma, WordPress, Shopify, Prestashop.\n- **CRM & Mailing** : Odoo, HubSpot, Brevo, Woodpecker.\n- **BDD & Prospection** : Apollo.io, Lusha, Kaspr, Decidento, Instant Data Scraper.`;
+                    return `**Ses outils et logiciels de prédilection :**\n\n- **IA** : ChatGPT, Claude, Perplexity, Gemini, Deepseek, Qwen.ai.\n- **Design & Web** : Canva Pro, Photoshop, Illustrator, Figma, WordPress, Shopify, Prestashop.\n- **CRM & Mailing** : Odoo, HubSpot, Brevo.\n- **BDD & Prospection** : Apollo.io, Lusha, Kaspr, Decidento.`;
                 case 'formation-academique':
                     return `**Ses formations et diplômes :**\n\n- **Licence Professionnelle en Informatique** (Option Réseaux & Systèmes - CNTEMAD Antananarivo).\n- Certifications chez eTech Consulting en **IA & Automatisation** et en **FIGMA, HTML5 & CSS**.\n- Formation en langue Anglaise (Intermediate Level - CNELA Antsahabe).`;
                 case 'nous-contacter':
@@ -1104,10 +929,10 @@
             clean = clean.split('\n').map(line => {
                 const trimmed = line.trim();
                 if (trimmed.startsWith('- ')) {
-                    return `<div class="flex items-start space-x-2 my-1"><span class="text-brand-600 font-black mt-0.5">•</span><span class="text-slate-850">${trimmed.substring(2)}</span></div>`;
+                    return `<div class="flex items-start space-x-2 my-1"><span class="text-brand-600 font-black mt-0.5">•</span><span class="text-slate-800">${trimmed.substring(2)}</span></div>`;
                 }
                 if (trimmed.startsWith('• ')) {
-                    return `<div class="flex items-start space-x-2 my-1"><span class="text-brand-600 font-black mt-0.5">•</span><span class="text-slate-850">${trimmed.substring(2)}</span></div>`;
+                    return `<div class="flex items-start space-x-2 my-1"><span class="text-brand-600 font-black mt-0.5">•</span><span class="text-slate-800">${trimmed.substring(2)}</span></div>`;
                 }
                 return line;
             }).join('\n');
