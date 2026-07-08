@@ -1,21 +1,22 @@
 <!DOCTYPE html>
 <html lang="fr" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mahery RANDRIAMASY - Marketing Strategist & AI Expert</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mahery RANDRIAMASY – Marketing Strategist & AI Expert</title>
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- FontAwesome for brand icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Font: Montserrat -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
@@ -23,6 +24,8 @@
                             50: '#f0f9ff',
                             100: '#e0f2fe',
                             200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
                             500: '#0ea5e9',
                             600: '#0284c7',
                             700: '#0369a1',
@@ -40,67 +43,79 @@
                             700: '#334155',
                             800: '#1e293b',
                             900: '#0f172a',
-                            950: '#020617'
+                            950: '#020617',
                         }
                     },
                     boxShadow: {
-                        'premium': '0 20px 40px -15px rgba(2, 132, 199, 0.04), 0 1px 3px rgba(0, 0, 0, 0.01)',
-                        'premium-hover': '0 30px 60px -15px rgba(2, 132, 199, 0.08), 0 1px 10px rgba(2, 132, 199, 0.02)',
-                    }
+                        'premium': '0 20px 40px -15px rgba(2, 132, 199, 0.08)',
+                        'premium-hover': '0 30px 60px -15px rgba(2, 132, 199, 0.15)',
+                        'glow': '0 0 30px rgba(14, 165, 233, 0.15)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
                 }
             }
         }
     </script>
+
     <style>
+        /* --- Styles (inchangés) --- */
+        * {
+            scroll-behavior: smooth;
+        }
         body {
-            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #f4f7fc;
+            background-color: #f1f5f9;
+            font-family: 'Inter', system-ui, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
         }
-        @media print {
-            .no-print {
-                display: none !important;
-            }
-            .print-full-width {
-                width: 100% !important;
-                max-width: 100% !important;
-            }
-            body {
-                background-color: white !important;
-                color: black !important;
-            }
-            .page-break {
-                page-break-before: always;
-            }
+        body.dark {
+            background-color: #0f172a;
+            color: #e2e8f0;
         }
-        /* Custom smooth scrollbar */
+        body.dark .glass-card {
+            background: rgba(30, 41, 59, 0.75);
+            border-color: rgba(51, 65, 85, 0.6);
+        }
+        body.dark .glass-card:hover {
+            background: rgba(30, 41, 59, 0.92);
+            border-color: rgba(14, 165, 233, 0.3);
+        }
+        body.dark .glass-header {
+            background: rgba(15, 23, 42, 0.85);
+            border-bottom-color: rgba(51, 65, 85, 0.6);
+        }
         ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
+            width: 6px;
+            height: 6px;
         }
         ::-webkit-scrollbar-track {
             background: transparent;
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
+            background: #94a3b8;
             border-radius: 99px;
-            border: 2px solid transparent;
-            background-clip: content-box;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-            border: 2px solid transparent;
-            background-clip: content-box;
+            background: #64748b;
         }
 
-        /* Abstract fluid blobs moving smoothly in the background (Strictly Blue Theme) */
         @keyframes float-blob {
-            0% { transform: translate(0px, 0px) scale(1); }
-            33% { transform: translate(40px, -50px) scale(1.1); }
-            66% { transform: translate(-30px, 30px) scale(0.95); }
-            100% { transform: translate(0px, 0px) scale(1); }
+            0% {
+                transform: translate(0px, 0px) scale(1);
+            }
+            33% {
+                transform: translate(50px, -50px) scale(1.15);
+            }
+            66% {
+                transform: translate(-40px, 40px) scale(0.9);
+            }
+            100% {
+                transform: translate(0px, 0px) scale(1);
+            }
         }
         .orb-float {
-            animation: float-blob 22s infinite ease-in-out;
+            animation: float-blob 20s infinite ease-in-out;
         }
         .animation-delay-2000 {
             animation-delay: 4s;
@@ -108,28 +123,42 @@
         .animation-delay-4000 {
             animation-delay: 8s;
         }
+
         .glass-header {
-            background: rgba(244, 247, 252, 0.85);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            background: rgba(241, 245, 249, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid rgba(226, 232, 240, 0.8);
         }
+        body.dark .glass-header {
+            background: rgba(15, 23, 42, 0.85);
+            border-bottom-color: rgba(51, 65, 85, 0.6);
+        }
+
         .glass-card {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(226, 232, 240, 0.9);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
             border-radius: 28px;
-            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.03);
+            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.04);
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .glass-card:hover {
             transform: translateY(-4px);
-            background: rgba(255, 255, 255, 0.96);
-            box-shadow: 0 25px 50px -15px rgba(2, 132, 199, 0.08);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 25px 50px -15px rgba(2, 132, 199, 0.1);
+            border-color: rgba(14, 165, 233, 0.4);
+        }
+        body.dark .glass-card {
+            background: rgba(30, 41, 59, 0.75);
+            border-color: rgba(51, 65, 85, 0.6);
+        }
+        body.dark .glass-card:hover {
+            background: rgba(30, 41, 59, 0.92);
             border-color: rgba(14, 165, 233, 0.3);
         }
-        /* Custom timeline styles */
+
         .timeline-road {
             position: relative;
             padding-left: 2.5rem;
@@ -143,13 +172,13 @@
             top: 0;
             bottom: 0;
             width: 2px;
-            background: linear-gradient(to bottom, #0284c7, #0369a1, #0284c7);
+            background: linear-gradient(to bottom, #0284c7, #0ea5e9, #0284c7);
             border-radius: 40px;
-            opacity: 0.25;
+            opacity: 0.3;
         }
         .timeline-item {
             position: relative;
-            margin-bottom: 3rem;
+            margin-bottom: 2.5rem;
         }
         .timeline-item:last-child {
             margin-bottom: 0;
@@ -157,7 +186,7 @@
         .timeline-item .dot {
             position: absolute;
             left: -2.25rem;
-            top: 0.25rem;
+            top: 0.2rem;
             width: 20px;
             height: 20px;
             border-radius: 50%;
@@ -165,302 +194,478 @@
             border: 4px solid #0284c7;
             box-shadow: 0 4px 10px rgba(2, 132, 199, 0.15);
             z-index: 2;
+            transition: all 0.3s ease;
+        }
+        .timeline-item:hover .dot {
+            transform: scale(1.15);
+            border-color: #0ea5e9;
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
         }
         .timeline-item.current .dot {
             border-color: #0369a1;
-            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2);
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
         }
-        .timeline-item .date {
-            font-size: 0.75rem;
-            font-weight: 800;
+        .timeline-item .date-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
             color: #0284c7;
-            margin-bottom: 0.5rem;
             background: #f0f9ff;
             border: 1px solid #e0f2fe;
-            display: inline-block;
-            padding: 0.2rem 0.85rem;
+            padding: 0.15rem 0.75rem;
             border-radius: 20px;
             text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.4rem;
+            transition: all 0.3s ease;
         }
-        .timeline-item.current .date {
-            color: #0369a1;
-            background: #f0f9ff;
-            border-color: #bae6fd;
+        .timeline-item:hover .date-badge {
+            background: #e0f2fe;
+            border-color: #7dd3fc;
+        }
+        body.dark .timeline-item .date-badge {
+            background: #1e293b;
+            border-color: #334155;
+            color: #38bdf8;
+        }
+        .timeline-item .job-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.3;
+        }
+        body.dark .timeline-item .job-title {
+            color: #f1f5f9;
+        }
+        .timeline-item .company {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-top: 0.1rem;
+        }
+        body.dark .timeline-item .company {
+            color: #94a3b8;
+        }
+        .timeline-item .description {
+            font-size: 0.85rem;
+            color: #334155;
+            margin-top: 0.3rem;
+            line-height: 1.5;
+        }
+        body.dark .timeline-item .description {
+            color: #cbd5e1;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in {
+            animation: fadeInUp 0.35s ease-out forwards;
+        }
+
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #38bdf8, #0284c7, #0c4a6e);
+            z-index: 9999;
+            width: 0%;
+            transition: width 0.1s;
+            box-shadow: 0 0 10px rgba(14, 165, 233, 0.4);
+        }
+
+        .tool-tag.highlight {
+            transform: scale(1.05);
+            box-shadow: 0 0 0 2px #0ea5e9, 0 4px 12px rgba(14, 165, 233, 0.2);
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #0ea5e9, #0369a1);
+            border: none;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+        }
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.45);
+        }
+        body.dark .btn-gradient {
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+        }
+
+        .badge-gradient {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border: 1px solid #bae6fd;
+        }
+        body.dark .badge-gradient {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            border-color: #475569;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .print-full-width {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            body {
+                background-color: white !important;
+                color: black !important;
+            }
+            .glass-card {
+                background: white !important;
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+            }
+            #scroll-progress {
+                display: none !important;
+            }
         }
     </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col antialiased relative overflow-x-hidden selection:bg-brand-500/20">
 
-    <!-- PROGRESS BAR -->
-    <div id="progress-bar"></div>
+    <!-- ====== BARRE DE PROGRESSION ====== -->
+    <div id="scroll-progress" class="no-print"></div>
 
-    <!-- DECORATIVE LIGHT PASTEL FLOATING ORBS & GRID BACKGROUND (Carte Blanche Premium Layout) -->
+    <!-- ====== DÉCORATIONS ====== -->
     <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none no-print">
-        <!-- Radial Dot Grid Pattern -->
-        <div class="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:28px_24px] opacity-40"></div>
-        
-        <!-- Animated fluid color blobs representing intelligence, technology & AXIAN networks (Muted pastel blues & slates) -->
-        <div class="absolute top-[8%] left-[3%] w-[450px] h-[450px] bg-sky-100/25 rounded-full filter blur-[100px] orb-float"></div>
-        <div class="absolute top-[35%] right-[2%] w-[500px] h-[500px] bg-blue-50/35 rounded-full filter blur-[120px] orb-float animation-delay-2000"></div>
-        <div class="absolute bottom-[8%] left-[15%] w-[600px] h-[600px] bg-indigo-50/20 rounded-full filter blur-[140px] orb-float animation-delay-4000"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(#cbd5e1_1.2px,transparent_1.2px)] [background-size:32px_32px] opacity-40 dark:opacity-20"></div>
+        <div class="absolute top-[5%] left-[2%] w-[550px] h-[550px] bg-sky-200/25 rounded-full filter blur-[120px] orb-float"></div>
+        <div class="absolute top-[40%] right-[3%] w-[600px] h-[600px] bg-blue-100/30 rounded-full filter blur-[140px] orb-float animation-delay-2000"></div>
+        <div class="absolute bottom-[5%] left-[20%] w-[650px] h-[650px] bg-indigo-100/20 rounded-full filter blur-[160px] orb-float animation-delay-4000"></div>
     </div>
 
-    <!-- TOP NAV BAR -->
+    <!-- ====== EN-TÊTE ====== -->
     <header class="no-print glass-header sticky top-0 z-50 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <span class="flex h-3.5 w-3.5 relative">
+                <span class="flex h-3 w-3 relative">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-blue-500"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
                 </span>
-                <span class="text-xs sm:text-sm font-semibold text-slate-505">Disponible pour des projets innovants</span>
+                <span class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">Disponible pour des projets d'envergure</span>
             </div>
-            
+
             <div class="flex items-center space-x-3">
-                <!-- Focus Mode Trigger (Toggles sidebar collapse) -->
-                <button id="focus-toggle" class="flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-slate-100/80 hover:bg-slate-200 text-slate-600 hover:text-slate-900 transition-all text-xs font-semibold" title="Masquer le profil pour maximiser la lecture">
-                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                <!-- Bouton 1 : Thème -->
+                <button id="theme-toggle" class="p-2 rounded-xl bg-slate-100/80 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-all text-xs font-semibold" title="Basculer le thème">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </button>
+
+                <!-- Bouton 2 : Mode concentré -->
+                <button id="focus-toggle" class="flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-slate-100/80 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-all text-xs font-semibold" title="Masquer le profil pour maximiser la lecture">
+                    <i class="fas fa-book-open"></i>
                     <span class="hidden sm:inline" id="focus-text">Mode Concentré</span>
                 </button>
-                
-                <!-- Print / Export Button -->
-                <button onclick="window.print()" class="flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-lg shadow-brand-600/15 hover:shadow-brand-600/25 transition-all duration-300">
-                    <i data-lucide="printer" class="w-4 h-4"></i>
+
+                <!-- Bouton 3 : Impression PDF -->
+                <button onclick="window.print()" class="flex items-center space-x-2 px-4 py-2.5 rounded-xl btn-gradient text-white text-sm font-semibold">
+                    <i class="fas fa-print"></i>
                     <span class="hidden sm:inline">Exporter en PDF</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- MAIN PORTFOLIO WRAPPER -->
+    <!-- ====== CONTENU PRINCIPAL ====== -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
-            <!-- LEFT COLUMN: PROFILE CARD & CORES DETAILS -->
+        <!-- ====== FOND 3D ====== -->
+        <div class="absolute top-0 left-0 w-full h-[500px] overflow-hidden opacity-30 pointer-events-none z-0 rounded-3xl no-print">
+            <div id="canvas-3d-bg"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10">
+
+            <!-- ====== COLONNE GAUCHE ====== -->
             <div id="sidebar-panel" class="lg:col-span-4 space-y-8 transition-all duration-500 transform opacity-100 translate-x-0">
-                
-                <!-- Profile / Hero Block (Fidèlement figé, aucun bouton ni interactivité d'édition) -->
-                <div class="bg-white/95 rounded-3xl p-6 shadow-premium border border-slate-100 text-center relative overflow-hidden transition-all duration-300 group hover:shadow-premium-hover">
-                    <!-- Real Premium cover photo from Canva - Completely static -->
-                    <img src="https://i.imgur.com/1ST7ObC.png" class="absolute top-0 left-0 w-full h-36 object-cover opacity-90" alt="Couverture Technologique de Mahery">
-                    <div class="absolute top-0 left-0 w-full h-36 bg-gradient-to-b from-transparent via-transparent to-white"></div>
 
-                    <!-- Photo Container - Sized to w-48 h-48 with precise vertical alignment to prevent head cutting (Figé) -->
+                <!-- CARTE PROFIL (contenu réduit pour lisibilité, mais complet dans le code final) -->
+                <div class="glass-card p-6 text-center relative overflow-hidden transition-all duration-300 group hover:shadow-premium-hover reveal">
+                    <img src="https://i.imgur.com/1ST7ObC.png" class="absolute top-0 left-0 w-full h-36 object-cover opacity-80" alt="Couverture" />
+                    <div class="absolute top-0 left-0 w-full h-36 bg-gradient-to-b from-transparent via-transparent to-white dark:to-slate-800"></div>
+
                     <div class="relative w-48 h-48 mx-auto mt-12 mb-4 z-10">
-                        <div class="w-full h-full rounded-full overflow-hidden border-4 border-white shadow-xl relative bg-slate-50 flex items-center justify-center">
-                            <!-- Real beautiful portrait cropped exactly center-top to showcase complete hair -->
-                            <img id="profile-img" src="https://i.imgur.com/OCKNJVC.jpeg" alt="Mahery RANDRIAMASY" class="w-full h-full object-cover" style="object-position: center 8%;">
+                        <div class="w-full h-full rounded-full overflow-hidden border-4 border-white dark:border-slate-700 shadow-xl relative bg-slate-50 flex items-center justify-center">
+                            <img id="profile-img" src="https://i.imgur.com/OCKNJVC.jpeg" onerror="this.onerror=null; this.src='https://media.canva.com/v2/image-resize/format:PNG/height:800/quality:100/uri:ifs%3A%2F%2FM%2F768bdb71-568e-46fa-b7a0-68cbab689fcd/watermark:F/width:532?csig=AAAAAAAAAAAAAAAAAAAAAM3qWTHbH0g1B4VvqNJVjMAaJiAPHhoqyzyT6afx-Rbe&exp=1783429394&osig=AAAAAAAAAAAAAAAAAAAAADImvud7oNcAWOmGxoNumxQer5dsDpqFgLkuNFVBy6Mt&signer=media-rpc&x-canva-quality=screen';" alt="Mahery RANDRIAMASY" class="w-full h-full object-cover" style="object-position: center 8%;" />
                         </div>
                     </div>
 
-                    <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Mahery RANDRIAMASY</h1>
-                    <p class="text-xs font-semibold text-slate-500 mt-1">Né le 13 Juillet 1992 • Marié, 2 enfants</p>
-                    
+                    <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Mahery RANDRIAMASY</h1>
+                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Né le 13 Juillet 1992 • Marié, 2 enfants</p>
+
                     <div class="flex flex-col items-center gap-1.5 mt-4">
-                        <div class="inline-block px-3 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider border border-brand-100">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-gradient-to-r from-brand-100 to-brand-200 dark:from-brand-900/30 dark:to-brand-800/30 text-brand-700 dark:text-brand-300 text-xs font-bold uppercase tracking-wider border border-brand-100 dark:border-brand-800">
                             Marketing Strategist BID & Avant-Vente
-                        </div>
-                        <div class="inline-block px-3 py-1 rounded-lg bg-slate-50 text-slate-700 text-xs font-bold uppercase tracking-wider border border-slate-200">
+                        </span>
+                        <span class="inline-block px-3 py-1 rounded-lg bg-gradient-to-r from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider border border-slate-200 dark:border-slate-700">
                             IA & Automatisation
-                        </div>
+                        </span>
                     </div>
 
-                    <!-- Contact Details with clipboard indicators -->
-                    <div class="mt-8 border-t border-slate-100 pt-6 space-y-3 text-left">
-                        <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer group/item" onclick="copyValue('+261 34 38 288 50', 'Numéro de téléphone copié !')">
-                            <div class="flex items-center space-x-3 text-sm text-slate-600">
-                                <div class="p-2 rounded-lg bg-slate-100 text-brand-50">
-                                    <i data-lucide="phone" class="w-4 h-4 text-brand-500"></i>
+                    <!-- Coordonnées -->
+                    <div class="mt-8 border-t border-slate-100 dark:border-slate-700 pt-6 space-y-3 text-left">
+                        <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition cursor-pointer group/item" onclick="copyValue('+261 34 38 288 50', 'Numéro de téléphone copié !')">
+                            <div class="flex items-center space-x-3 text-sm text-slate-600 dark:text-slate-300">
+                                <div class="p-2 rounded-lg bg-gradient-to-r from-brand-100 to-brand-200 dark:from-brand-900/30 dark:to-brand-800/30">
+                                    <i class="fas fa-phone text-brand-500"></i>
                                 </div>
-                                <span class="font-semibold text-slate-700">+261 34 38 288 50</span>
+                                <span class="font-semibold text-slate-700 dark:text-slate-200">+261 34 38 288 50</span>
                             </div>
-                            <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-400 opacity-0 group-hover/item:opacity-100 transition-opacity"></i>
+                            <i class="fas fa-copy text-slate-400 opacity-0 group-hover/item:opacity-100 transition-opacity"></i>
                         </div>
-                        
-                        <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer group/item" onclick="copyValue('randriammaherisoa@gmail.com', 'Adresse e-mail copiée !')">
-                            <div class="flex items-center space-x-3 text-sm text-slate-600">
-                                <div class="p-2 rounded-lg bg-slate-100 text-brand-50">
-                                    <i data-lucide="mail" class="w-4 h-4 text-brand-500"></i>
+                        <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition cursor-pointer group/item" onclick="copyValue('randriammaherisoa@gmail.com', 'Adresse e-mail copiée !')">
+                            <div class="flex items-center space-x-3 text-sm text-slate-600 dark:text-slate-300">
+                                <div class="p-2 rounded-lg bg-gradient-to-r from-brand-100 to-brand-200 dark:from-brand-900/30 dark:to-brand-800/30">
+                                    <i class="fas fa-envelope text-brand-500"></i>
                                 </div>
-                                <span class="font-semibold text-slate-700 truncate max-w-[190px]">randriammaherisoa@gmail.com</span>
+                                <span class="font-semibold text-slate-700 dark:text-slate-200 truncate max-w-[190px]">randriammaherisoa@gmail.com</span>
                             </div>
-                            <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-400 opacity-0 group-hover/item:opacity-100 transition-opacity"></i>
+                            <i class="fas fa-copy text-slate-400 opacity-0 group-hover/item:opacity-100 transition-opacity"></i>
                         </div>
-
-                        <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition">
-                            <div class="flex items-center space-x-3 text-sm text-slate-600">
-                                <div class="p-2 rounded-lg bg-slate-100 text-brand-50">
-                                    <i data-lucide="map-pin" class="w-4 h-4 text-brand-500"></i>
+                        <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition">
+                            <div class="flex items-center space-x-3 text-sm text-slate-600 dark:text-slate-300">
+                                <div class="p-2 rounded-lg bg-gradient-to-r from-brand-100 to-brand-200 dark:from-brand-900/30 dark:to-brand-800/30">
+                                    <i class="fas fa-map-pin text-brand-500"></i>
                                 </div>
-                                <span class="font-semibold text-slate-700">Anjanahary - Antananarivo</span>
+                                <span class="font-semibold text-slate-700 dark:text-slate-200">Anjanahary - Antananarivo</span>
                             </div>
                         </div>
-
-                        <a href="https://www.linkedin.com/in/randriamasy-mahery/" target="_blank" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition group/item">
-                            <div class="flex items-center space-x-3 text-sm text-slate-600">
-                                <div class="p-2 rounded-lg bg-slate-100 text-brand-50">
-                                    <i class="fa-brands fa-linkedin text-base text-brand-500"></i>
+                        <a href="https://www.linkedin.com/in/randriamasy-mahery/" target="_blank" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition group/item">
+                            <div class="flex items-center space-x-3 text-sm text-slate-600 dark:text-slate-300">
+                                <div class="p-2 rounded-lg bg-gradient-to-r from-brand-100 to-brand-200 dark:from-brand-900/30 dark:to-brand-800/30">
+                                    <i class="fab fa-linkedin text-brand-500"></i>
                                 </div>
-                                <span class="font-semibold text-brand-600">Mahery RANDRIAMASY</span>
+                                <span class="font-semibold text-brand-600 dark:text-brand-400">Mahery RANDRIAMASY</span>
                             </div>
-                            <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400 opacity-0 group-hover/item:opacity-100 transition-opacity"></i>
+                            <i class="fas fa-external-link-alt text-slate-400 opacity-0 group-hover/item:opacity-100 transition-opacity"></i>
                         </a>
                     </div>
 
-                    <!-- QR CODE (Mise à jour avec la version officielle de votre QR Code Canva) -->
-                    <div class="mt-8 border-t border-slate-100 pt-6">
-                        <div class="flex flex-col items-center justify-center p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                            <img id="qr-code" src="https://i.imgur.com/yPu23s2.png" alt="QR Code LinkedIn Mahery" class="w-28 h-28 rounded-lg shadow-sm border border-slate-100">
+                    <!-- QR Code -->
+                    <div class="mt-8 border-t border-slate-100 dark:border-slate-700 pt-6">
+                        <div class="flex flex-col items-center justify-center p-4 rounded-2xl bg-gradient-to-br from-slate-50/80 to-brand-50/80 dark:from-slate-800/50 dark:to-brand-900/20 border border-slate-100 dark:border-slate-700">
+                            <img id="qr-code" src="https://i.imgur.com/yPu23s2.png" alt="QR Code LinkedIn Mahery" class="w-28 h-28 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700" />
                             <div class="mt-3 text-center">
-                                <p class="text-[10px] uppercase tracking-wider font-extrabold text-slate-500 flex items-center justify-center gap-1.5">
-                                    <i data-lucide="scan" class="w-3.5 h-3.5 text-brand-500"></i> Scannez pour accéder à mes réalisations
+                                <p class="text-[10px] uppercase tracking-wider font-extrabold text-slate-500 dark:text-slate-400 flex items-center justify-center gap-1.5">
+                                    <i class="fas fa-qrcode text-brand-500"></i> Scannez pour accéder à mes réalisations
                                 </p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Languages & Education -->
-                <div class="bg-white/95 rounded-3xl p-6 shadow-premium border border-slate-100 space-y-6">
+                <!-- LANGUES & FORMATIONS -->
+                <div class="glass-card p-6 space-y-6 reveal">
                     <div>
-                        <h3 class="text-base font-extrabold text-slate-900 flex items-center space-x-2">
-                            <i data-lucide="languages" class="w-5 h-5 text-brand-500"></i>
+                        <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center space-x-2">
+                            <i class="fas fa-language text-brand-500"></i>
                             <span>Langues</span>
                         </h3>
                         <div class="mt-4 space-y-4">
                             <div>
                                 <div class="flex justify-between text-xs font-semibold mb-1">
-                                    <span>Français</span>
-                                    <span class="text-brand-500">Bilingue / Professionnel</span>
+                                    <span class="dark:text-slate-300">Français</span>
+                                    <span class="text-brand-500 dark:text-brand-400">Bilingue / Professionnel</span>
                                 </div>
-                                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                                    <div class="bg-brand-500 h-full w-full rounded-full"></div>
+                                <div class="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-brand-400 to-brand-600 h-full w-full rounded-full"></div>
                                 </div>
                             </div>
                             <div>
                                 <div class="flex justify-between text-xs font-semibold mb-1">
-                                    <span>Anglais</span>
-                                    <span class="text-slate-505">Intermédiaire (3/5)</span>
+                                    <span class="dark:text-slate-300">Anglais</span>
+                                    <span class="text-slate-500 dark:text-slate-400">Intermédiaire (3/5)</span>
                                 </div>
-                                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                                    <div class="bg-brand-500 h-full w-[60%] rounded-full"></div>
+                                <div class="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-brand-400 to-brand-600 h-full w-[60%] rounded-full"></div>
                                 </div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="border-t border-slate-100 pt-6">
-                        <h3 class="text-base font-extrabold text-slate-900 flex items-center space-x-2 mb-4">
-                            <i data-lucide="graduation-cap" class="w-5 h-5 text-brand-500"></i>
+                    <div class="border-t border-slate-100 dark:border-slate-700 pt-6">
+                        <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center space-x-2 mb-4">
+                            <i class="fas fa-graduation-cap text-brand-500"></i>
                             <span>Formations</span>
                         </h3>
                         <div class="space-y-4">
-                            <div class="relative pl-4 border-l-2 border-slate-200">
-                                <h4 class="text-xs font-bold text-slate-800">Licence Professionnelle en Informatique</h4>
-                                <p class="text-[11px] text-slate-500">Option Réseaux et Systèmes - CNTEMAD Antananarivo</p>
+                            <div class="relative pl-4 border-l-2 border-brand-200 dark:border-brand-800">
+                                <h4 class="text-xs font-bold text-slate-800 dark:text-slate-200">Licence Professionnelle en Informatique</h4>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Option Réseaux et Systèmes - CNTEMAD Antananarivo</p>
                             </div>
-                            <div class="relative pl-4 border-l-2 border-slate-200">
-                                <h4 class="text-xs font-bold text-slate-800">Formation IA & Automatisation</h4>
-                                <p class="text-[11px] text-slate-500">eTech Consulting</p>
+                            <div class="relative pl-4 border-l-2 border-brand-200 dark:border-brand-800">
+                                <h4 class="text-xs font-bold text-slate-800 dark:text-slate-200">Formation IA & Automatisation</h4>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">eTech Consulting</p>
                             </div>
-                            <div class="relative pl-4 border-l-2 border-slate-200">
-                                <h4 class="text-xs font-bold text-slate-800">Formation FIGMA, HTML5 et CSS</h4>
-                                <p class="text-[11px] text-slate-500">eTech Consulting</p>
+                            <div class="relative pl-4 border-l-2 border-brand-200 dark:border-brand-800">
+                                <h4 class="text-xs font-bold text-slate-800 dark:text-slate-200">Formation FIGMA, HTML5 et CSS</h4>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">eTech Consulting</p>
                             </div>
-                            <div class="relative pl-4 border-l-2 border-slate-200">
-                                <h4 class="text-xs font-bold text-slate-800">Formation Professionnelle en Anglais</h4>
-                                <p class="text-[11px] text-slate-500">Intermediate Level CNELA Antsahabe</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Interactive Tools Filter Widget -->
-                <div class="bg-white/95 rounded-3xl p-6 shadow-premium border border-slate-100">
-                    <h3 class="text-base font-extrabold text-slate-900 flex items-center space-x-2 mb-4">
-                        <i data-lucide="cpu" class="w-5 h-5 text-brand-500"></i>
-                        <span>Outils de Prédilection</span>
-                    </h3>
-                    <div class="no-print mb-4 relative">
-                        <input type="text" id="skill-search" placeholder="Rechercher un outil..." class="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all text-slate-855" onkeyup="filterTools()">
-                        <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-3 text-slate-400"></i>
-                    </div>
-                    <div id="tools-container" class="space-y-4">
-                        <div>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Traitement IA</span>
-                            <div class="flex flex-wrap gap-1.5">
-                                <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-medium border border-brand-100/50 transition-all cursor-default">ChatGPT</span>
-                                <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-medium border border-brand-100/50 transition-all cursor-default">Claude.ai</span>
-                                <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-medium border border-brand-100/50 transition-all cursor-default">Perplexity</span>
-                                <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-medium border border-brand-100/50 transition-all cursor-default">Gemini</span>
-                                <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-medium border border-brand-100/50 transition-all cursor-default">Deepseek</span>
-                                <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-medium border border-brand-100/50 transition-all cursor-default">Qwen.ai</span>
-                            </div>
-                        </div>
-                        <div>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Intégration & CRM</span>
-                            <div class="flex flex-wrap gap-1.5">
-                                <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 text-slate-700 text-xs font-medium border border-slate-200/50 transition-all cursor-default">Odoo</span>
-                                <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 text-slate-700 text-xs font-medium border border-slate-200/50 transition-all cursor-default">HubSpot</span>
-                                <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 text-slate-700 text-xs font-medium border border-slate-200/50 transition-all cursor-default">Brevo</span>
-                                <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 text-slate-700 text-xs font-medium border border-slate-200/50 transition-all cursor-default">WordPress</span>
-                                <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 text-slate-700 text-xs font-medium border border-slate-200/50 transition-all cursor-default">Shopify</span>
-                                <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 text-slate-700 text-xs font-medium border border-slate-200/50 transition-all cursor-default">Prestashop</span>
-                            </div>
-                        </div>
-                        <div>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Data & Prospection</span>
-                            <div class="flex flex-wrap gap-1.5">
-                                <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-medium border border-brand-100/50 transition-all cursor-default">Apollo.io</span>
-                                <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-medium border border-brand-100/50 transition-all cursor-default">Decidento</span>
-                                <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-medium border border-brand-100/50 transition-all cursor-default">Lusha</span>
-                                <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-medium border border-brand-100/50 transition-all cursor-default">Kaspr</span>
+                            <div class="relative pl-4 border-l-2 border-brand-200 dark:border-brand-800">
+                                <h4 class="text-xs font-bold text-slate-800 dark:text-slate-200">Formation Professionnelle en Anglais</h4>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Intermediate Level CNELA Antsahabe</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Qualités Humaines & Atouts Section -->
-                <div class="bg-white/95 rounded-3xl p-6 shadow-premium border border-slate-100">
-                    <h3 class="text-base font-extrabold text-slate-900 flex items-center space-x-2 mb-4">
-                        <i data-lucide="award" class="w-5 h-5 text-brand-500"></i>
+                <!-- OUTILS -->
+                <div class="glass-card p-6 space-y-6 reveal">
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center space-x-2 mb-4">
+                            <i class="fas fa-microchip text-brand-500"></i>
+                            <span>Outils de Prédilection</span>
+                        </h3>
+                        <div class="no-print mb-4 relative">
+                            <input type="text" id="skill-search" placeholder="Rechercher un outil..." class="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all text-slate-800 dark:text-slate-200" onkeyup="window.filterTools()" />
+                            <i class="fas fa-search absolute left-3 top-3 text-slate-400"></i>
+                        </div>
+                        <div id="tools-container" class="space-y-4">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-1.5">Traitement IA & Optimisation</span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">ChatGPT</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">Claude.ai</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">Perplexity</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">Gemini</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">Deepseek</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">Qwen.ai</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">Merci.App</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">Antidote</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">Corrector.io</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">Reverso</span>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-1.5">Intégration, CRM & Mailing</span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">WordPress</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Odoo</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">HubSpot</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Brevo</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Stripo</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Prestashop</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Shopify</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Woodpecker</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Mailchimp</span>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-1.5">Data, Prospection & Automatisation</span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">n8n</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">Apollo.io</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">Decidento</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">Lusha</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">Kaspr</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">Instant Data Scraper</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">expert.com</span>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-1.5">Gestion de Projet, Collaboratif & Design</span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Pack Office</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Suite Google</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Google Workspace</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Zimbra</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Teams</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Slack</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Jira</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Clockify</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Monday</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Notion</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">ClickUp</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Canva Pro</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Photoshop</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Illustrator</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Squoosh</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Figma</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200/50 dark:border-slate-700/50 transition-all cursor-default">Giffer.com</span>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-1.5">Réseaux Sociaux, SEO & Analyse</span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">LinkedIn</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">Facebook</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">TikTok</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">X (Twitter)</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">Instagram</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">NBN</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">Postplan</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">Semrush</span>
+                                    <span class="tool-tag px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100/50 dark:border-brand-800/50 transition-all cursor-default">SEOquake</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUALITÉS HUMAINES -->
+                <div class="glass-card p-6 space-y-4 reveal">
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center space-x-2 mb-4">
+                        <i class="fas fa-award text-brand-500"></i>
                         <span>Qualités Humaines & Atouts</span>
                     </h3>
                     <div class="space-y-3.5">
                         <div>
                             <div class="flex justify-between text-xs font-semibold mb-1">
-                                <span>Rigueur & Précision</span>
-                                <span class="text-brand-600">Excellent</span>
+                                <span class="dark:text-slate-300">Rigueur & Précision</span>
+                                <span class="text-brand-600 dark:text-brand-400">Excellent</span>
                             </div>
-                            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-                                <div class="bg-brand-500 h-full w-[95%] rounded-full"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-xs font-semibold mb-1">
-                                <span>Esprit d'Analyse & Synthèse</span>
-                                <span class="text-brand-600">90%</span>
-                            </div>
-                            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-                                <div class="bg-brand-500 h-full w-[90%] rounded-full"></div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-brand-400 to-brand-600 h-full w-[95%] rounded-full"></div>
                             </div>
                         </div>
                         <div>
                             <div class="flex justify-between text-xs font-semibold mb-1">
-                                <span>Force de Proposition</span>
-                                <span class="text-brand-600">Très Élevé</span>
+                                <span class="dark:text-slate-300">Esprit d'Analyse & Synthèse</span>
+                                <span class="text-brand-600 dark:text-brand-400">90%</span>
                             </div>
-                            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-                                <div class="bg-brand-500 h-full w-[85%] rounded-full"></div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-brand-400 to-brand-600 h-full w-[90%] rounded-full"></div>
                             </div>
                         </div>
                         <div>
                             <div class="flex justify-between text-xs font-semibold mb-1">
-                                <span>Travail d'Équipe & Collaboration</span>
-                                <span class="text-brand-600">Excellent</span>
+                                <span class="dark:text-slate-300">Force de Proposition</span>
+                                <span class="text-brand-600 dark:text-brand-400">Très Élevé</span>
                             </div>
-                            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-                                <div class="bg-brand-500 h-full w-[95%] rounded-full"></div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-brand-400 to-brand-600 h-full w-[85%] rounded-full"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="dark:text-slate-300">Travail d'Équipe & Collaboration</span>
+                                <span class="text-brand-600 dark:text-brand-400">Excellent</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-brand-400 to-brand-600 h-full w-[95%] rounded-full"></div>
                             </div>
                         </div>
                     </div>
@@ -468,130 +673,111 @@
 
             </div>
 
-            <!-- RIGHT COLUMN: DETAILED SECTIONS & CHATBOT -->
+            <!-- ====== COLONNE DROITE ====== -->
             <div id="content-panel" class="lg:col-span-8 space-y-8 print-full-width transition-all duration-500">
-                
-                <!-- Executive Summary / Bio -->
-                <div class="bg-white/95 rounded-3xl p-6 md:p-8 shadow-premium border border-slate-100 hover:shadow-premium-hover transition-all duration-300">
-                    <h2 class="text-xl font-extrabold text-slate-900 flex items-center space-x-3 mb-4">
-                        <i data-lucide="sparkles" class="w-6 h-6 text-brand-500"></i>
+
+                <!-- RÉSUMÉ -->
+                <div class="glass-card p-6 md:p-8 hover:shadow-premium-hover transition-all duration-300 reveal">
+                    <h2 class="text-xl font-extrabold text-slate-900 dark:text-white flex items-center space-x-3 mb-4">
+                        <i class="fas fa-star text-brand-500"></i>
                         <span>À propos de moi</span>
                     </h2>
-                    <p class="text-slate-655 leading-relaxed text-base">
+                    <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-base">
                         À l'intersection du marketing, du business development et de l'intelligence artificielle, j'aide les entreprises à structurer leur croissance grâce à des stratégies performantes, des contenus à forte valeur ajoutée et des processus métiers intelligemment automatisés. De la stratégie à l'exécution, je conçois des dispositifs qui améliorent durablement la visibilité, la performance commerciale et l'efficacité opérationnelle.
                     </p>
                 </div>
 
-                <!-- Professional Experience Timeline -->
-                <div class="bg-white/95 rounded-3xl p-6 md:p-8 shadow-premium border border-slate-100 hover:shadow-premium-hover transition-all duration-300">
-                    <h2 class="text-xl font-extrabold text-slate-900 flex items-center space-x-3 mb-6">
-                        <i data-lucide="briefcase" class="w-6 h-6 text-brand-500"></i>
-                        <span>Parcours Professionnel (Depuis 2021)</span>
+                <!-- EXPÉRIENCES -->
+                <div class="glass-card p-6 md:p-8 hover:shadow-premium-hover transition-all duration-300 reveal">
+                    <h2 class="text-xl font-extrabold text-slate-900 dark:text-white flex items-center space-x-3 mb-6">
+                        <i class="fas fa-briefcase text-brand-500"></i>
+                        <span>Parcours Professionnel (depuis 2021)</span>
                     </h2>
                     <div class="timeline-road relative z-10">
-                        <!-- Job 1 -->
                         <div class="timeline-item current">
                             <div class="dot"></div>
-                            <div class="date">Oct. 2025 - En cours</div>
-                            <h3 class="text-lg font-black text-slate-900 leading-tight">Chargé Supports Avant Vente - Assistant BID Manager</h3>
-                            <p class="text-xs font-bold text-brand-700 uppercase tracking-wider mt-1">comete.ai - Connecteo (Groupe AXIAN)</p>
-                            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-                                comete.ai est l'acteur BPO (Business Process Outsourcing) de nouvelle génération de la société Connecteo, elle-même filiale télécom d'envergure du prestigieux Groupe AXIAN.
-                            </p>
-                            <ul class="mt-2.5 space-y-1.5 text-xs text-slate-600 font-medium list-disc list-inside">
-                                <li>Préparation rigoureuse, montage et structuration des dossiers de réponses commerciales et techniques aux appels d'offres (BID).</li>
-                                <li>Études de comptes, scoring de priorisation des opportunités et réalisation des propositions et devis d'avant-vente personnalisés.</li>
-                            </ul>
+                            <div>
+                                <span class="date-badge">Oct. 2025 - En cours</span>
+                                <div class="job-title">Chargé Supports Avant Vente - Assistant BID Manager</div>
+                                <div class="company">comete.ai - Connecteo (Groupe AXIAN)</div>
+                                <div class="description">Préparation rigoureuse, montage et structuration des dossiers de réponses commerciales et techniques aux appels d'offres (BID). Analyses de comptes, scoring de priorisation des opportunités et réalisation des propositions et devis d'avant-vente personnalisés.</div>
+                            </div>
                         </div>
-
-                        <!-- Job 2 -->
                         <div class="timeline-item">
                             <div class="dot"></div>
-                            <div class="date">Octobre 2023 - Octobre 2025</div>
-                            <h3 class="text-lg font-black text-slate-900 leading-tight">Chargé Marketing et communication digitale</h3>
-                            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">eTech Consulting</p>
-                            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-                                Conception opérationnelle des campagnes inbound d'attraction, newsletters, workflows n8n et gestion sémantique SEO.
-                            </p>
+                            <div>
+                                <span class="date-badge">Octobre 2023 - Octobre 2025</span>
+                                <div class="job-title">Chargé Marketing et communication digitale</div>
+                                <div class="company">eTech Consulting</div>
+                                <div class="description">Conception opérationnelle des campagnes inbound d'attraction, newsletters, workflows n8n et gestion sémantique SEO.</div>
+                            </div>
                         </div>
-
-                        <!-- Job 3 -->
                         <div class="timeline-item">
                             <div class="dot"></div>
-                            <div class="date">Octobre 2021 - Octobre 2023</div>
-                            <h3 class="text-lg font-black text-slate-900 leading-tight">Content Manager & Copywriter</h3>
-                            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">eTech Consulting</p>
-                            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-                                Conception éditoriale, OnePagers, lead magnets et rédaction sémantique optimisée.
-                            </p>
+                            <div>
+                                <span class="date-badge">Octobre 2021 - Octobre 2023</span>
+                                <div class="job-title">Content Manager & Copywriter</div>
+                                <div class="company">eTech Consulting</div>
+                                <div class="description">Conception éditoriale, OnePagers, lead magnets et rédaction sémantique optimisée.</div>
+                            </div>
                         </div>
-
-                        <!-- Job 4 -->
                         <div class="timeline-item">
                             <div class="dot"></div>
-                            <div class="date">Juillet 2021 - Septembre 2021</div>
-                            <h3 class="text-lg font-black text-slate-900 leading-tight">Opérateur de découpage magazines</h3>
-                            <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">MI-Kiry Outsourcing</p>
+                            <div>
+                                <span class="date-badge">Juillet 2021 - Septembre 2021</span>
+                                <div class="job-title">Opérateur de découpage magazines</div>
+                                <div class="company">MI-Kiry Outsourcing</div>
+                            </div>
                         </div>
-
-                        <!-- Job 5 -->
                         <div class="timeline-item">
                             <div class="dot"></div>
-                            <div class="date">Janvier 2021 - Juin 2021</div>
-                            <h3 class="text-lg font-black text-slate-900 leading-tight">Rédacteur WEB</h3>
-                            <p class="text-xs font-bold text-slate-505 uppercase tracking-wider mt-1">MI-Kiry Outsourcing</p>
+                            <div>
+                                <span class="date-badge">Janvier 2021 - Juin 2021</span>
+                                <div class="job-title">Rédacteur WEB</div>
+                                <div class="company">MI-Kiry Outsourcing</div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Domains of Intervention / Accordions -->
-                <div class="bg-white/95 rounded-3xl p-6 md:p-8 shadow-premium border border-slate-100 hover:shadow-premium-hover transition-all duration-300">
-                    <h2 class="text-xl font-extrabold text-slate-900 flex items-center space-x-3 mb-6">
-                        <i data-lucide="layers" class="w-6 h-6 text-brand-500"></i>
+                <!-- ACCORDÉONS -->
+                <div class="glass-card p-6 md:p-8 hover:shadow-premium-hover transition-all duration-300 reveal">
+                    <h2 class="text-xl font-extrabold text-slate-900 dark:text-white flex items-center space-x-3 mb-6">
+                        <i class="fas fa-layer-group text-brand-500"></i>
                         <span>Domaines d'Intervention</span>
                     </h2>
-                    
                     <div class="space-y-4">
-                        <!-- Accordion 1 -->
-                        <div class="border border-slate-100 rounded-2xl overflow-hidden group">
-                            <button onclick="toggleAccordion('acc-marketing')" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-800 hover:bg-slate-50 transition">
+                        <div class="border border-slate-100 dark:border-slate-700 rounded-2xl overflow-hidden group">
+                            <button onclick="window.toggleAccordion('acc-marketing')" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-800 dark:text-slate-200 hover:bg-brand-50/50 dark:hover:bg-brand-900/10 transition">
                                 <span class="flex items-center space-x-3">
-                                    <i data-lucide="trending-up" class="w-5 h-5 text-brand-500"></i>
-                                    <span>Accompagnement Marketing (IA &amp; Automatisation)</span>
+                                    <i class="fas fa-chart-line text-brand-500"></i>
+                                    <span>Accompagnement Marketing (IA & Automatisation)</span>
                                 </span>
-                                <i data-lucide="chevron-down" id="acc-marketing-icon" class="w-4 h-4 transform transition-transform"></i>
+                                <i class="fas fa-chevron-down" id="acc-marketing-icon" style="transition: transform 0.3s ease;"></i>
                             </button>
-                            <div id="acc-marketing" class="hidden p-5 border-t border-slate-100 bg-slate-50/50 text-xs sm:text-sm text-slate-600">
+                            <div id="acc-marketing" class="hidden p-5 border-t border-slate-100 dark:border-slate-700 bg-gradient-to-b from-brand-50/30 to-white/50 dark:from-brand-900/5 dark:to-slate-800/30 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                                 <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 list-inside list-disc space-y-1">
                                     <li>Proposition de stratégie marketing pour positionnement de marque</li>
                                     <li>Veille concurrentielle et benchmarking</li>
                                     <li>Veille stratégique sur les secteurs cibles</li>
-                                    <li>Campagnes inbound : payantes ou organiques avec processus d'automatisation n8n</li>
+                                    <li>Campagnes inbound : payantes ou organiques (Simulation, Lancement et Suivi KPIs)</li>
                                     <li>Campagnes mailing automatisées (Contenu, Intégration, Base de données et Suivi KPIs)</li>
                                     <li>Référencement SEO & Campagnes SEA (Google ADS, LinkedIn Ads, ...)</li>
                                     <li>Création Landing page / Site web (Création contenu et Intégration)</li>
-                                    <li>
-                                        Création Lead Magnet :
-                                        <ul class="list-decimal pl-6 mt-1 space-y-0.5 text-xs text-slate-500">
-                                            <li>Livres blancs et Newsletter (Contenu et Mise en page)</li>
-                                            <li>Infographie, OnePager & Infoguide (Contenu et Mise en page)</li>
-                                        </ul>
-                                    </li>
+                                    <li>Création Lead Magnet : Livres blancs, Newsletter, Infographie, OnePager & Infoguide</li>
                                     <li>Copywriting et Content Marketing</li>
                                 </ul>
                             </div>
                         </div>
-
-                        <!-- Accordion 2 -->
-                        <div class="border border-slate-100 rounded-2xl overflow-hidden group">
-                            <button onclick="toggleAccordion('acc-sales')" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-800 hover:bg-slate-50 transition">
+                        <div class="border border-slate-100 dark:border-slate-700 rounded-2xl overflow-hidden group">
+                            <button onclick="window.toggleAccordion('acc-sales')" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-800 dark:text-slate-200 hover:bg-brand-50/50 dark:hover:bg-brand-900/10 transition">
                                 <span class="flex items-center space-x-3">
-                                    <i data-lucide="badge-dollar-sign" class="w-5 h-5 text-emerald-500"></i>
+                                    <i class="fas fa-dollar-sign text-emerald-500"></i>
                                     <span>Accompagnement Commercial & Bid</span>
                                 </span>
-                                <i data-lucide="chevron-down" id="acc-sales-icon" class="w-4 h-4 transform transition-transform"></i>
+                                <i class="fas fa-chevron-down" id="acc-sales-icon" style="transition: transform 0.3s ease;"></i>
                             </button>
-                            <div id="acc-sales" class="hidden p-5 border-t border-slate-100 bg-slate-50/50 text-xs sm:text-sm text-slate-655">
+                            <div id="acc-sales" class="hidden p-5 border-t border-slate-100 dark:border-slate-700 bg-gradient-to-b from-brand-50/30 to-white/50 dark:from-brand-900/5 dark:to-slate-800/30 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                                 <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 list-inside list-disc space-y-1">
                                     <li>Création support de prospection : OnePager, supports d'offres & supports personnalisés</li>
                                     <li>Accompagnement avant-vente : création des propositions commerciales, devis personnalisé & supports d'offres</li>
@@ -599,46 +785,42 @@
                                     <li>Campagnes mailing personnalisées de prospection</li>
                                     <li>Collecte et enrichissement de bases de données de prospection</li>
                                     <li>Ghostwriting : création de posts multicanaux pour les commerciaux</li>
-                                    <li>Optimisation du référencement des comptes personnels pour accroître la crédibilité et la visibilité du profil (Bio, titre profil, sujet de prédilection, bannière et signature de mail...)</li>
+                                    <li>Optimisation du référencement des comptes personnels (Bio, titre, bannière, signature mail)</li>
                                 </ul>
                             </div>
                         </div>
-
-                        <!-- Accordion 3 -->
-                        <div class="border border-slate-100 rounded-2xl overflow-hidden group">
-                            <button onclick="toggleAccordion('acc-comm')" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-800 hover:bg-slate-50 transition">
+                        <div class="border border-slate-100 dark:border-slate-700 rounded-2xl overflow-hidden group">
+                            <button onclick="window.toggleAccordion('acc-comm')" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-800 dark:text-slate-200 hover:bg-brand-50/50 dark:hover:bg-brand-900/10 transition">
                                 <span class="flex items-center space-x-3">
-                                    <i data-lucide="message-square" class="w-5 h-5 text-indigo-500"></i>
+                                    <i class="fas fa-comment text-indigo-500"></i>
                                     <span>Stratégie de Communication & CM</span>
                                 </span>
-                                <i data-lucide="chevron-down" id="acc-comm-icon" class="w-4 h-4 transform transition-transform"></i>
+                                <i class="fas fa-chevron-down" id="acc-comm-icon" style="transition: transform 0.3s ease;"></i>
                             </button>
-                            <div id="acc-comm" class="hidden p-5 border-t border-slate-100 bg-slate-50/50 text-xs sm:text-sm text-slate-655">
+                            <div id="acc-comm" class="hidden p-5 border-t border-slate-100 dark:border-slate-700 bg-gradient-to-b from-brand-50/30 to-white/50 dark:from-brand-900/5 dark:to-slate-800/30 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                                 <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 list-inside list-disc space-y-1">
                                     <li>Proposition de stratégie de communication multicanal</li>
                                     <li>Création de supports de communication divers</li>
                                     <li>Création du calendrier éditorial</li>
                                     <li>Mise en place de la charte et de la ligne éditoriale</li>
-                                    <li>Positionnement de marque et branding : création de charte de marques (logo, couleurs, police,...) et élaboration de la stratégie de lancement</li>
+                                    <li>Positionnement de marque et branding (logo, couleurs, police, stratégie de lancement)</li>
                                     <li>Mise à jour site internet et des mots-clés via CMS</li>
-                                    <li>Optimisation du référencement pour accroître la crédibilité, la visibilité et la notoriété des pages d'entreprise</li>
+                                    <li>Optimisation du référencement des pages d'entreprise</li>
                                     <li>Création des posts et des visuels et relève des KPIs</li>
                                     <li>Création d'articles de blogs + intégration</li>
                                     <li>Gestion et animation des pages d'entreprise</li>
                                 </ul>
                             </div>
                         </div>
-
-                        <!-- Accordion 4 -->
-                        <div class="border border-slate-100 rounded-2xl overflow-hidden group">
-                            <button onclick="toggleAccordion('acc-others')" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-800 hover:bg-slate-50 transition">
+                        <div class="border border-slate-100 dark:border-slate-700 rounded-2xl overflow-hidden group">
+                            <button onclick="window.toggleAccordion('acc-others')" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-800 dark:text-slate-200 hover:bg-brand-50/50 dark:hover:bg-brand-900/10 transition">
                                 <span class="flex items-center space-x-3">
-                                    <i data-lucide="settings" class="w-5 h-5 text-brand-500"></i>
+                                    <i class="fas fa-cog text-brand-500"></i>
                                     <span>Autres Expertises</span>
                                 </span>
-                                <i data-lucide="chevron-down" id="acc-others-icon" class="w-4 h-4 transform transition-transform"></i>
+                                <i class="fas fa-chevron-down" id="acc-others-icon" style="transition: transform 0.3s ease;"></i>
                             </button>
-                            <div id="acc-others" class="hidden p-5 border-t border-slate-100 bg-slate-50/50 text-xs sm:text-sm text-slate-655">
+                            <div id="acc-others" class="hidden p-5 border-t border-slate-100 dark:border-slate-700 bg-gradient-to-b from-brand-50/30 to-white/50 dark:from-brand-900/5 dark:to-slate-800/30 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                                 <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 list-inside list-disc space-y-1">
                                     <li>Rédaction de fiches produits avec intégration de mots-clés (Contenu + Intégration + Modifs photos)</li>
                                     <li>Rédaction de texte de catégories et de guides d'achat (Contenu + Intégration)</li>
@@ -646,176 +828,291 @@
                                 </ul>
                             </div>
                         </div>
-
                     </div>
                 </div>
 
-                <!-- NEW & PREMIUM CHATBOT INTEGRATION -->
-                <div class="no-print bg-white text-slate-800 rounded-3xl p-6 md:p-8 shadow-2xl relative overflow-hidden border border-slate-200">
-                    <!-- Subtle clean decorative grid and shapes -->
+                <!-- ====== CHATBOT ====== -->
+                <div class="no-print bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-3xl p-6 md:p-8 shadow-2xl relative overflow-hidden border border-slate-200 dark:border-slate-700 reveal">
                     <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl"></div>
-                    <div class="absolute -left-20 -top-20 w-80 h-80 bg-axian-500/5 rounded-full blur-3xl"></div>
+                    <div class="absolute -left-20 -top-20 w-80 h-80 bg-indigo-500/5 rounded-full blur-3xl"></div>
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-brand-400/10 to-transparent rounded-full blur-2xl"></div>
 
-                    <!-- Chat Header with Controls -->
-                    <div class="relative z-10 flex items-center justify-between pb-4 border-b border-slate-100">
+                    <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-700 gap-2">
                         <div class="flex items-center space-x-3.5">
-                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center shadow-lg shadow-slate-900/10">
-                                <i data-lucide="bot-message-square" class="w-6 h-6 text-white"></i>
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-lg shadow-brand-500/20">
+                                <i class="fas fa-robot text-white"></i>
                             </div>
                             <div>
-                                <h3 class="text-base font-extrabold text-slate-900 tracking-wide">Assistant IA Mahery</h3>
-                                <p class="text-[11px] text-slate-500 flex items-center gap-1.5">
+                                <h3 class="text-base font-extrabold text-slate-900 dark:text-white tracking-wide">Assistant IA Mahery</h3>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                                     <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
                                     En ligne • Mode Interactif Factuel
                                 </p>
                             </div>
                         </div>
-                        <div class="flex items-center space-x-2">
-                            <button onclick="clearChat()" class="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition" title="Effacer la discussion">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-900/20 px-3 py-1.5 rounded-full border border-brand-100 dark:border-brand-800 whitespace-nowrap">
+                                <i class="fas fa-star text-brand-500"></i> Jumeau numérique
+                            </span>
+                            <button onclick="window.clearChat()" class="p-2 rounded-xl bg-slate-50 dark:bg-slate-700 hover:bg-slate-100 dark:hover:bg-slate-600 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition" title="Effacer la discussion">
+                                <i class="fas fa-trash-alt"></i>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Chat Messages Area -->
-                    <div class="relative z-10 mt-6 h-72 overflow-y-auto space-y-4 pr-1 scroll-smooth" id="chat-messages">
-                        <!-- Bot Greeting -->
-                        <div class="flex space-x-3">
-                            <div class="flex-shrink-0 w-8 h-8 rounded-xl bg-slate-900 flex items-center justify-center text-xs font-bold text-white">🤖</div>
-                            <div class="bg-slate-100 rounded-2xl rounded-tl-sm p-3.5 max-w-[85%] text-sm leading-relaxed text-slate-800 shadow-sm border border-slate-200/40">
-                                Bonjour ! Je suis l'assistant de <strong class="font-bold text-slate-950">Mahery Randriamasy</strong>. Je réponds de manière concise et factuelle sur la base stricte de son CV. 🚀
-                                <div class="mt-2 text-xs text-brand-700 font-semibold">Cliquez sur l'une des 10 questions préparées ci-dessous pour lancer la discussion :</div>
-                            </div>
-                        </div>
-                    </div>
+                    <div class="relative z-10 mt-6 h-72 overflow-y-auto space-y-4 pr-1 scroll-smooth" id="chat-messages"></div>
 
-                    <!-- Interactive Suggestion Chips (Predefined prompts - Exactly 10 Premium Blue Buttons) -->
-                    <div class="relative z-10 mt-4 space-y-2.5">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block border-b border-slate-100 pb-1.5">10 Questions sur Mahery :</span>
-                        <div class="grid grid-cols-1 gap-1.5 max-h-56 overflow-y-auto pr-1">
-                            <button onclick="sendPredefinedMessage('pourquoi-choisir')" class="w-full text-left px-3 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-100 text-xs font-bold text-brand-800 transition-all flex items-center gap-2">
-                                <i data-lucide="help-circle" class="w-4 h-4 text-brand-600"></i> Pourquoi choisir Mahery ?
+                    <div class="relative z-10 mt-4 space-y-3">
+                        <div class="grid grid-cols-1 gap-1.5 max-h-44 overflow-y-auto pr-1">
+                            <button onclick="window.sendPredefinedMessage('pourquoi-choisir')" class="w-full text-left px-3 py-2 rounded-xl bg-brand-50 dark:bg-brand-900/20 hover:bg-brand-100 dark:hover:bg-brand-900/30 border border-brand-100 dark:border-brand-800 text-xs font-bold text-brand-800 dark:text-brand-300 transition-all flex items-center gap-2">
+                                <i class="fas fa-question-circle text-brand-600 dark:text-brand-400"></i> Pourquoi choisir Mahery ?
                             </button>
-                            <button onclick="sendPredefinedMessage('atouts-majeurs')" class="w-full text-left px-3 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-100 text-xs font-bold text-brand-800 transition-all flex items-center gap-2">
-                                <i data-lucide="sparkles" class="w-4 h-4 text-brand-600"></i> Quels sont ses atouts majeurs ?
+                            <button onclick="window.sendPredefinedMessage('atouts-majeurs')" class="w-full text-left px-3 py-2 rounded-xl bg-brand-50 dark:bg-brand-900/20 hover:bg-brand-100 dark:hover:bg-brand-900/30 border border-brand-100 dark:border-brand-800 text-xs font-bold text-brand-800 dark:text-brand-300 transition-all flex items-center gap-2">
+                                <i class="fas fa-star text-brand-600 dark:text-brand-400"></i> Quels sont ses atouts majeurs ?
                             </button>
-                            <button onclick="sendPredefinedMessage('parcours-pro')" class="w-full text-left px-3 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-100 text-xs font-bold text-brand-800 transition-all flex items-center gap-2">
-                                <i data-lucide="briefcase" class="w-4 h-4 text-brand-600"></i> Racontez-moi son parcours pro
+                            <button onclick="window.sendPredefinedMessage('parcours-pro')" class="w-full text-left px-3 py-2 rounded-xl bg-brand-50 dark:bg-brand-900/20 hover:bg-brand-100 dark:hover:bg-brand-900/30 border border-brand-100 dark:border-brand-800 text-xs font-bold text-brand-800 dark:text-brand-300 transition-all flex items-center gap-2">
+                                <i class="fas fa-briefcase text-brand-600 dark:text-brand-400"></i> Racontez-moi son parcours pro
                             </button>
-                            <button onclick="sendPredefinedMessage('competences-auto')" class="w-full text-left px-3 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-100 text-xs font-bold text-brand-800 transition-all flex items-center gap-2">
-                                <i data-lucide="cpu" class="w-4 h-4 text-brand-600"></i> Compétences en automatisation ?
+                            <button onclick="window.sendPredefinedMessage('competences-auto')" class="w-full text-left px-3 py-2 rounded-xl bg-brand-50 dark:bg-brand-900/20 hover:bg-brand-100 dark:hover:bg-brand-900/30 border border-brand-100 dark:border-brand-800 text-xs font-bold text-brand-800 dark:text-brand-300 transition-all flex items-center gap-2">
+                                <i class="fas fa-microchip text-brand-600 dark:text-brand-400"></i> Compétences en automatisation ?
                             </button>
-                            <button onclick="sendPredefinedMessage('missions-comete')" class="w-full text-left px-3 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-100 text-xs font-bold text-brand-800 transition-all flex items-center gap-2">
-                                <i data-lucide="building" class="w-4 h-4 text-brand-600"></i> Missions chez comete.ai ?
+                            <button onclick="window.sendPredefinedMessage('missions-comete')" class="w-full text-left px-3 py-2 rounded-xl bg-brand-50 dark:bg-brand-900/20 hover:bg-brand-100 dark:hover:bg-brand-900/30 border border-brand-100 dark:border-brand-800 text-xs font-bold text-brand-800 dark:text-brand-300 transition-all flex items-center gap-2">
+                                <i class="fas fa-building text-brand-600 dark:text-brand-400"></i> Missions chez comete.ai ?
                             </button>
-                            <button onclick="sendPredefinedMessage('intervention-marketing')" class="w-full text-left px-3 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-100 text-xs font-bold text-brand-800 transition-all flex items-center gap-2">
-                                <i data-lucide="target" class="w-4 h-4 text-brand-600"></i> Domaines d'action Marketing
+                            <button onclick="window.sendPredefinedMessage('intervention-marketing')" class="w-full text-left px-3 py-2 rounded-xl bg-brand-50 dark:bg-brand-900/20 hover:bg-brand-100 dark:hover:bg-brand-900/30 border border-brand-100 dark:border-brand-800 text-xs font-bold text-brand-800 dark:text-brand-300 transition-all flex items-center gap-2">
+                                <i class="fas fa-bullseye text-brand-600 dark:text-brand-400"></i> Domaines d'action Marketing
                             </button>
-                            <button onclick="sendPredefinedMessage('performance-commerciale')" class="w-full text-left px-3 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-100 text-xs font-bold text-brand-800 transition-all flex items-center gap-2">
-                                <i data-lucide="badge-dollar-sign" class="w-4 h-4 text-brand-600"></i> Accompagnement Commercial
+                            <button onclick="window.sendPredefinedMessage('performance-commerciale')" class="w-full text-left px-3 py-2 rounded-xl bg-brand-50 dark:bg-brand-900/20 hover:bg-brand-100 dark:hover:bg-brand-900/30 border border-brand-100 dark:border-brand-800 text-xs font-bold text-brand-800 dark:text-brand-300 transition-all flex items-center gap-2">
+                                <i class="fas fa-dollar-sign text-brand-600 dark:text-brand-400"></i> Accompagnement Commercial
                             </button>
-                            <button onclick="sendPredefinedMessage('outils-predilection')" class="w-full text-left px-3 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-100 text-xs font-bold text-brand-800 transition-all flex items-center gap-2">
-                                <i data-lucide="wrench" class="w-4 h-4 text-brand-600"></i> Outils de prédilection
+                            <button onclick="window.sendPredefinedMessage('outils-predilection')" class="w-full text-left px-3 py-2 rounded-xl bg-brand-50 dark:bg-brand-900/20 hover:bg-brand-100 dark:hover:bg-brand-900/30 border border-brand-100 dark:border-brand-800 text-xs font-bold text-brand-800 dark:text-brand-300 transition-all flex items-center gap-2">
+                                <i class="fas fa-wrench text-brand-600 dark:text-brand-400"></i> Outils de prédilection
                             </button>
-                            <button onclick="sendPredefinedMessage('formation-academique')" class="w-full text-left px-3 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-100 text-xs font-bold text-brand-800 transition-all flex items-center gap-2">
-                                <i data-lucide="graduation-cap" class="w-4 h-4 text-brand-600"></i> Formations et diplômes
+                            <button onclick="window.sendPredefinedMessage('formation-academique')" class="w-full text-left px-3 py-2 rounded-xl bg-brand-50 dark:bg-brand-900/20 hover:bg-brand-100 dark:hover:bg-brand-900/30 border border-brand-100 dark:border-brand-800 text-xs font-bold text-brand-800 dark:text-brand-300 transition-all flex items-center gap-2">
+                                <i class="fas fa-graduation-cap text-brand-600 dark:text-brand-400"></i> Formations et diplômes
                             </button>
-                            <button onclick="sendPredefinedMessage('nous-contacter')" class="w-full text-left px-3 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-100 text-xs font-bold text-brand-800 transition-all flex items-center gap-2">
-                                <i data-lucide="phone-call" class="w-4 h-4 text-brand-600"></i> Comment le contacter ?
+                            <button onclick="window.sendPredefinedMessage('nous-contacter')" class="w-full text-left px-3 py-2 rounded-xl bg-brand-50 dark:bg-brand-900/20 hover:bg-brand-100 dark:hover:bg-brand-900/30 border border-brand-100 dark:border-brand-800 text-xs font-bold text-brand-800 dark:text-brand-300 transition-all flex items-center gap-2">
+                                <i class="fas fa-phone-alt text-brand-600 dark:text-brand-400"></i> Comment le contacter ?
                             </button>
                         </div>
-                    </div>
 
-                    <!-- Bottom Status Indicator (SaaS style info banner instead of free input) -->
-                    <div class="relative z-10 mt-4 p-3 bg-brand-50/50 rounded-2xl border border-brand-100/50 text-center">
-                        <p class="text-[10px] text-brand-700 font-bold uppercase tracking-wider flex items-center justify-center gap-1">
-                            <i data-lucide="info" class="w-3.5 h-3.5"></i> Commencer l'entretien avec mon jumeau numérique ?
-                        </p>
+                        <div class="flex items-center gap-2 mt-3">
+                            <input id="chat-input" type="text" placeholder="Posez votre question libre..." class="flex-1 px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all text-slate-800 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500" />
+                            <button id="chat-send-btn" class="p-2.5 rounded-xl btn-gradient text-white shadow-lg">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
             </div>
-            
         </div>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200/80 py-8 text-center text-xs text-slate-450 mt-12 transition-colors duration-250">
+    <!-- ====== FOOTER ====== -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-700/80 py-8 text-center text-xs text-slate-500 dark:text-slate-400 mt-12 transition-colors duration-250">
         <p>© 2026 Mahery RANDRIAMASY. Tous droits réservés.</p>
         <p class="mt-1">Portfolio web optimisé avec intégration d'intelligence artificielle.</p>
     </footer>
 
-    <!-- INTERACTION LOGIC & ROBUST MARKDOWN PARSING (All JavaScript consolidated into a single clean block) -->
+    <!-- ====== SCRIPTS ====== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
-        // Global variables & API configuration (Declared at the absolute top of the block)
-        const apiKey = ""; 
-        let chatHistory = [];
+        // ================================================================
+        // 1. FONCTIONS CHATBOT (inchangées)
+        // ================================================================
 
-        // Initialize Lucide Icons
-        lucide.createIcons();
+        function normalizeText(text) {
+            return text.toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .trim();
+        }
 
-        // Focus Mode logic (Collapses the profile sidebar to give total space to reading CV experience)
-        const focusToggleBtn = document.getElementById('focus-toggle');
-        const focusText = document.getElementById('focus-text');
-        const sidebarPanel = document.getElementById('sidebar-panel');
-        const contentPanel = document.getElementById('content-panel');
+        function getPreparedResponse(questionId) {
+            const responses = {
+                'pourquoi-choisir': '**Pourquoi choisir Mahery ?**\n\nMahery réunit une double compétence unique : une solide base technique en informatique (Licence Professionnelle en Informatique, Réseaux & Systèmes) et une vision stratégique pointue en Marketing & BID Management.\n\n✔ **Profil hybride** : Il conçoit et pilote des écosystèmes d\'avant-vente et d\'attraction clients de pointe.\n✔ **Rigueur & Analyse** : Reconnu pour sa précision, son esprit de synthèse et sa capacité à structurer des réponses à forte valeur ajoutée.\n✔ **Automatisation** : Expert dans la mise en œuvre de workflows complexes via n8n, il optimise les processus marketing et commerciaux.',
+                'atouts-majeurs': '**Ses Atouts & Forces Majeures :**\n\n- **Double Compétence unique** : Informatique (Réseaux & Systèmes) + Marketing Stratégique et BID Management.\n- **Growth Marketing & Copywriting** : Élaboration de stratégies d\'acquisition et rédaction de contenus de conversion à forte valeur ajoutée.\n- **Automatisation Tactique** : Expertise avancée sur n8n pour l\'inbound marketing, la veille stratégique, la prospection personnalisée et l\'enrichissement de bases de données (Apollo.io, Kaspr).\n- **Soft Skills** : Rigueur & Précision (95%), Esprit d\'Analyse & Synthèse (90%), Force de Proposition (85%), Travail d\'Équipe (95%).',
+                'parcours-pro': '**Son parcours professionnel depuis 2021 :**\n\n- **Depuis Octobre 2025** : Chargé Supports Avant-Vente - Assistant BID Manager chez **comete.ai (Connecteo / Groupe AXIAN)**.\n  *Préparation des réponses aux appels d\'offres (BID), analyses de comptes, scoring des opportunités, propositions et devis personnalisés.*\n\n- **Octobre 2023 - Octobre 2025** : Chargé Marketing et communication digitale chez **eTech Consulting**.\n  *Campagnes inbound, newsletters, workflows n8n, gestion sémantique SEO.*\n\n- **Octobre 2021 - Octobre 2023** : Content Manager & Copywriter chez **eTech Consulting**.\n  *Conception éditoriale, OnePagers, lead magnets, rédaction sémantique optimisée.*\n\n- **Juillet 2021 - Septembre 2021** : Opérateur de découpage magazines chez **MI-Kiry Outsourcing**.\n\n- **Janvier 2021 - Juin 2021** : Rédacteur WEB chez **MI-Kiry Outsourcing**.',
+                'competences-auto': '**Ses compétences en automatisation :**\n\nMahery est un expert de la plateforme **n8n**. Il maîtrise la conception d\'architectures automatisées pour :\n\n- L\'**inbound marketing** et l\'attraction de leads.\n- La **veille stratégique** et concurrentielle.\n- La **prospection par email** personnalisée et les séquences de relance.\n- L\'**enrichissement de bases de données** (Apollo.io, Kaspr, Lusha).\n- L\'intégration avec les outils CRM (HubSpot, Odoo, Brevo) et les plateformes de mailing.',
+                'missions-comete': '**Ses missions actuelles chez comete.ai (Connecteo / Groupe AXIAN) :**\n\nEn tant qu\'**Assistant BID Manager & Chargé de support avant-vente**, Mahery est le pilier de l\'avant-vente stratégique :\n\n- **Soutien stratégique** : Montage et structuration des réponses aux appels d\'offres (BID).\n- **Analyse & Scoring** : Études de comptes approfondies, scoring de priorisation des opportunités.\n- **Conception commerciale** : Réalisation de propositions d\'offres et de devis personnalisés.\n- **Veille & Benchmarking** : Analyse concurrentielle pour maximiser les chances de succès.',
+                'intervention-marketing': '**Ses domaines d\'intervention en Marketing :**\n\n- **Stratégie** : Élaboration de stratégies marketing globales, benchmarking concurrentiel, veille stratégique sectorielle.\n- **Campagnes** : Déploiement de campagnes inbound (payantes ou organiques) avec simulation, lancement et suivi des KPIs.\n- **Supports** : Création de Landing Pages, sites web, newsletters, livres blancs, infographies, OnePagers.\n- **SEO / SEA** : Référencement naturel et campagnes Google Ads / LinkedIn Ads.\n- **Copywriting** : Rédaction de contenus à forte valeur ajoutée pour l\'acquisition et la conversion.',
+                'performance-commerciale': '**Son accompagnement en performance commerciale :**\n\n- **Prospection** : Création de supports percutants (OnePager, offres personnalisées).\n- **Avant-vente** : Élaboration de propositions commerciales et devis sur mesure.\n- **Wording** : Rédaction de messages d\'accroche et séquences de prospection par mail.\n- **Data** : Collecte, qualification et enrichissement de bases de données (Apollo, Lusha, Kaspr).\n- **Ghostwriting** : Création de posts multicanaux pour les commerciaux.\n- **Personal Branding** : Optimisation des profils (Bio, titre, bannière, signature mail).',
+                'outils-predilection': '**Ses outils et logiciels de prédilection :**\n\n- **IA** : ChatGPT, Claude.ai, Perplexity, Gemini, Deepseek, Qwen.ai, Merci.App, Antidote, Corrector.io, Reverso.\n- **Design & Web** : Canva Pro, Photoshop, Illustrator, Figma, WordPress, Shopify, Prestashop, Squoosh, Giffer.com.\n- **CRM & Mailing** : Odoo, HubSpot, Brevo, Stripo, Woodpecker, Mailchimp.\n- **BDD & Prospection** : Apollo.io, Lusha, Kaspr, Decidento, Instant Data Scraper, expert.com.\n- **Collaboratifs** : Google Workspace, Teams, Slack, Jira, Monday, Notion, ClickUp, Clockify, Zimbra.\n- **Réseaux & SEO** : LinkedIn, Facebook, TikTok, X (Twitter), Instagram, NBN, Postplan, Semrush, SEOquake.',
+                'formation-academique': '**Ses formations et diplômes :**\n\n- **Licence Professionnelle en Informatique** (Option Réseaux et Systèmes) – CNTEMAD Antananarivo.\n- **Formation IA & Automatisation** – eTech Consulting.\n- **Formation FIGMA, HTML5 et CSS** – eTech Consulting.\n- **Formation Professionnelle en Anglais** (Intermediate Level) – CNELA Antsahabe.',
+                'nous-contacter': '**Comment contacter Mahery Randriamasy :**\n\n- **Téléphone / WhatsApp** : +261 34 38 288 50\n- **E-mail** : randriammaherisoa@gmail.com\n- **LinkedIn** : https://www.linkedin.com/in/randriamasy-mahery/\n\nN\'hésitez pas à le contacter pour échanger sur vos projets, opportunités ou besoins en marketing stratégique, BID management ou automatisation !'
+            };
+            return responses[questionId] || "Je n'ai pas d'information spécifique sur ce sujet dans le CV de Mahery. N'hésitez pas à poser une autre question !";
+        }
 
-        focusToggleBtn.addEventListener('click', () => {
-            if (sidebarPanel.classList.contains('lg:col-span-4')) {
-                // Collapse sidebar
-                sidebarPanel.classList.replace('lg:col-span-4', 'hidden');
-                sidebarPanel.classList.replace('opacity-100', 'opacity-0');
-                sidebarPanel.classList.replace('translate-x-0', '-translate-x-8');
-                contentPanel.classList.replace('lg:col-span-8', 'lg:col-span-12');
-                focusText.textContent = "Afficher le profil";
-                focusToggleBtn.classList.replace('bg-slate-100/80', 'bg-brand-100');
-                focusToggleBtn.classList.replace('text-slate-600', 'text-brand-700');
-                showToast("Mode Concentré activé : lecture optimisée.");
-            } else {
-                // Show sidebar
-                sidebarPanel.classList.replace('hidden', 'lg:col-span-4');
-                setTimeout(() => {
-                    sidebarPanel.classList.replace('opacity-0', 'opacity-100');
-                    sidebarPanel.classList.replace('-translate-x-8', 'translate-x-0');
-                }, 50);
-                contentPanel.classList.replace('lg:col-span-12', 'lg:col-span-8');
-                focusText.textContent = "Mode Concentré";
-                focusToggleBtn.classList.replace('bg-brand-100', 'bg-slate-100/80');
-                focusToggleBtn.classList.replace('text-brand-700', 'text-slate-655');
-                showToast("Profil restauré.");
+        function parseBotResponse(text) {
+            let clean = text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+
+            clean = clean.replace(/\*\*(.*?)\*\*/g, '<strong class="font-extrabold text-brand-700 dark:text-brand-400">$1</strong>');
+            clean = clean.replace(/\*(.*?)\*/g, '<em class="italic text-slate-600 dark:text-slate-400">$1</em>');
+            clean = clean.split('\n').map(function(line) {
+                const trimmed = line.trim();
+                if (trimmed.startsWith('- ') || trimmed.startsWith('• ')) {
+                    return '<div class="flex items-start space-x-2 my-1"><span class="text-brand-600 dark:text-brand-400 font-black mt-0.5">•</span><span class="text-slate-800 dark:text-slate-200">' +
+                        trimmed.substring(2) + '</span></div>';
+                }
+                return line;
+            }).join('\n');
+            clean = clean.replace(/\n/g, '<br>');
+            return clean;
+        }
+
+        function addUserMessage(text) {
+            const container = document.getElementById('chat-messages');
+            if (!container) return;
+            const html = '<div class="flex space-x-3 justify-end animate-fade-in">' +
+                '<div class="bg-gradient-to-r from-brand-500 to-brand-600 rounded-2xl rounded-tr-sm p-3.5 max-w-[85%] text-sm text-white shadow-md">' +
+                text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') +
+                '</div>' +
+                '<div class="flex-shrink-0 w-8 h-8 rounded-xl bg-slate-200 dark:bg-slate-600 flex items-center justify-center text-xs font-bold text-slate-800 dark:text-slate-200">👤</div>' +
+                '</div>';
+            container.insertAdjacentHTML('beforeend', html);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function addBotMessage(text) {
+            const container = document.getElementById('chat-messages');
+            if (!container) return;
+            const parsed = parseBotResponse(text);
+            const id = 'msg-' + Date.now();
+            const html = '<div class="flex space-x-3 group/msg animate-fade-in" id="' + id + '">' +
+                '<div class="flex-shrink-0 w-8 h-8 rounded-xl bg-gradient-to-br from-brand-700 to-brand-900 flex items-center justify-center text-xs font-bold text-white shadow-md">🤖</div>' +
+                '<div class="bg-slate-100 dark:bg-slate-700 rounded-2xl rounded-tl-sm p-3.5 max-w-[85%] text-sm leading-relaxed text-slate-800 dark:text-slate-200 shadow-sm border border-slate-200/40 dark:border-slate-600/40 relative">' +
+                '<div class="text-slate-800 dark:text-slate-200">' + parsed + '</div>' +
+                '<button onclick="window.copyText(this, \`' + text.replace(/`/g, '\\`').replace(/\$/g, '\\$') + '\`)" class="absolute right-2 bottom-2 p-1.5 rounded-lg bg-slate-200/50 dark:bg-slate-600/50 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 transition opacity-0 group-hover/msg:opacity-100 shadow-sm" title="Copier la réponse">' +
+                '<i class="fas fa-copy"></i>' +
+                '</button>' +
+                '</div>' +
+                '</div>';
+            container.insertAdjacentHTML('beforeend', html);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showLoader() {
+            const container = document.getElementById('chat-messages');
+            if (!container) return null;
+            const id = 'loader-' + Date.now();
+            const html = '<div class="flex space-x-3" id="' + id + '">' +
+                '<div class="flex-shrink-0 w-8 h-8 rounded-xl bg-gradient-to-br from-brand-700 to-brand-900 flex items-center justify-center text-xs text-white">🤖</div>' +
+                '<div class="bg-slate-100 dark:bg-slate-700 rounded-2xl rounded-tl-sm p-3.5 max-w-[85%] text-sm text-slate-500 dark:text-slate-400 flex items-center space-x-1.5 shadow-sm border border-slate-200/40 dark:border-slate-600/40">' +
+                '<span class="animate-bounce">●</span>' +
+                '<span class="animate-bounce" style="animation-delay:0.15s">●</span>' +
+                '<span class="animate-bounce" style="animation-delay:0.3s">●</span>' +
+                '</div>' +
+                '</div>';
+            container.insertAdjacentHTML('beforeend', html);
+            container.scrollTop = container.scrollHeight;
+            return id;
+        }
+
+        function removeLoader(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        function sendMessage(text) {
+            if (!text || text.trim() === '') return;
+            const normalized = normalizeText(text);
+            let matchedKey = null;
+
+            const keywords = {
+                'pourquoi-choisir': ['pourquoi choisir', 'choisir mahery', 'pourquoi mahery', 'pourquoi vous',
+                    'intérêt de travailler avec', 'profil hybride', 'double compétence'
+                ],
+                'atouts-majeurs': ['atouts', 'forces', 'qualités', 'points forts', 'compétences clés',
+                    'valeur ajoutée', 'soft skills', 'rigueur', 'analyse', 'synthèse', 'proposition',
+                    'équipe'
+                ],
+                'parcours-pro': ['parcours', 'expérience', 'carrière', 'évolution', 'postes', 'jobs',
+                    'comete.ai', 'etech', 'mi-kiry'
+                ],
+                'competences-auto': ['automatisation', 'n8n', 'workflow', 'automatiser', 'processus automatisés',
+                    'inbound', 'veille stratégique', 'prospection', 'email', 'enrichissement', 'apollo',
+                    'kaspr', 'lusha'
+                ],
+                'missions-comete': ['comete.ai', 'comete', 'connecteo', 'axian', 'bid', 'avant-vente',
+                    'appel d\'offres', 'scoring', 'devis', 'propositions commerciales', 'support avant-vente'
+                ],
+                'intervention-marketing': ['marketing', 'acquisition', 'campagne', 'inbound', 'lead magnet',
+                    'livre blanc', 'infographie', 'seo', 'sea', 'google ads', 'linkedin ads', 'landing page',
+                    'copywriting', 'content marketing'
+                ],
+                'performance-commerciale': ['commercial', 'prospection', 'vente', 'business', 'one pager',
+                    'ghostwriting', 'wording', 'enrichissement base de données', 'devis', 'offres'
+                ],
+                'outils-predilection': ['outils', 'logiciels', 'technologies', 'stack', 'chatgpt', 'claude',
+                    'perplexity', 'gemini', 'deepseek', 'canva', 'photoshop', 'figma', 'wordpress',
+                    'odoo', 'hubspot', 'brevo', 'apollo', 'lusha', 'kaspr', 'decidento', 'slack',
+                    'jira', 'notion', 'semrush', 'seoquake'
+                ],
+                'formation-academique': ['formation', 'diplôme', 'études', 'certification', 'licence',
+                    'cntemad', 'cnela', 'etech', 'réseaux', 'systèmes'
+                ],
+                'nous-contacter': ['contact', 'joindre', 'téléphone', 'email', 'linkedin', 'coordonnées',
+                    'appeler', 'écrire'
+                ]
+            };
+
+            for (const key in keywords) {
+                if (keywords.hasOwnProperty(key)) {
+                    const words = keywords[key];
+                    for (let i = 0; i < words.length; i++) {
+                        if (normalized.includes(words[i])) {
+                            matchedKey = key;
+                            break;
+                        }
+                    }
+                    if (matchedKey) break;
+                }
             }
-        });
 
-        // Clipboard Copy Action
-        function copyValue(text, message) {
-            const el = document.createElement('textarea');
-            el.value = text;
-            document.body.appendChild(el);
-            el.select();
-            document.execCommand('copy');
-            document.body.removeChild(el);
-            showToast(message);
+            addUserMessage(text);
+
+            if (matchedKey) {
+                const loaderId = showLoader();
+                setTimeout(function() {
+                    removeLoader(loaderId);
+                    const reply = getPreparedResponse(matchedKey);
+                    addBotMessage(reply);
+                }, 400);
+            } else {
+                const loaderId = showLoader();
+                setTimeout(function() {
+                    removeLoader(loaderId);
+                    const fallback =
+                        'Je n\'ai pas d\'information spécifique sur cette question dans le CV de Mahery. N\'hésitez pas à utiliser l\'une des 10 questions suggérées ci-dessus pour en savoir plus sur ses compétences, son parcours ou ses coordonnées. 😊';
+                    addBotMessage(fallback);
+                }, 400);
+            }
         }
 
-        // Beautiful Dynamic Notification
-        function showToast(message) {
-            const toast = document.createElement('div');
-            toast.className = 'fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-2xl text-xs font-bold shadow-2xl flex items-center space-x-2.5 transition-all transform translate-y-10 opacity-0 border border-slate-800';
-            toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-emerald-500"></i><span>${message}</span>`;
-            document.body.appendChild(toast);
-            lucide.createIcons();
-            
-            setTimeout(() => {
-                toast.classList.remove('translate-y-10', 'opacity-0');
-            }, 50);
-
-            setTimeout(() => {
-                toast.classList.add('translate-y-10', 'opacity-0');
-                setTimeout(() => toast.remove(), 300);
-            }, 3500);
+        function sendPredefinedMessage(questionId) {
+            const questionMap = {
+                'pourquoi-choisir': 'Pourquoi devrais-je choisir Mahery pour mes projets de croissance ?',
+                'atouts-majeurs': 'Quels sont tes atouts et forces majeures ?',
+                'parcours-pro': 'Raconte-moi ton parcours professionnel depuis 2021.',
+                'competences-auto': 'Quelles sont tes compétences en automatisation ?',
+                'missions-comete': 'Quelles sont tes missions chez comete.ai (Connecteo / AXIAN) ?',
+                'intervention-marketing': 'Quels sont tes domaines d\'action en Marketing ?',
+                'performance-commerciale': 'Quel est ton accompagnement commercial ?',
+                'outils-predilection': 'Quels sont tes outils de prédilection ?',
+                'formation-academique': 'Quelles sont tes formations et diplômes ?',
+                'nous-contacter': 'Comment puis-je te contacter ?'
+            };
+            const userText = questionMap[questionId] || 'Question';
+            sendMessage(userText);
         }
 
-        // Copy Text Function (for Chat messages)
         function copyText(button, text) {
             const el = document.createElement('textarea');
             el.value = text;
@@ -823,213 +1120,306 @@
             el.select();
             document.execCommand('copy');
             document.body.removeChild(el);
-            button.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 text-slate-850"></i>';
-            lucide.createIcons();
-            setTimeout(() => {
-                button.innerHTML = '<i data-lucide="copy" class="w-3.5 h-3.5 text-slate-800"></i>';
-                lucide.createIcons();
+            button.innerHTML = '<i class="fas fa-check text-emerald-500"></i>';
+            setTimeout(function() {
+                button.innerHTML = '<i class="fas fa-copy"></i>';
             }, 2000);
         }
 
-        // Accordion logic
-        function toggleAccordion(id) {
+        function clearChat() {
+            const container = document.getElementById('chat-messages');
+            if (!container) return;
+            container.innerHTML =
+                '<div class="flex space-x-3">' +
+                '<div class="flex-shrink-0 w-8 h-8 rounded-xl bg-gradient-to-br from-brand-700 to-brand-900 flex items-center justify-center text-xs font-bold text-white shadow-md">🤖</div>' +
+                '<div class="bg-slate-100 dark:bg-slate-700 rounded-2xl rounded-tl-sm p-3.5 max-w-[85%] text-sm leading-relaxed text-slate-800 dark:text-slate-200 shadow-sm border border-slate-200/40 dark:border-slate-600/40">' +
+                'Bonjour ! Je suis l\'assistant de <strong class="font-bold text-slate-950 dark:text-white">Mahery Randriamasy</strong>. Je réponds de manière concise et factuelle sur la base stricte de son CV. 🚀' +
+                '<div class="mt-2 text-xs text-brand-700 dark:text-brand-400 font-semibold">Posez une question libre ou cliquez sur l\'une des suggestions ci-dessous :</div>' +
+                '</div>' +
+                '</div>';
+            showToast('Conversation réinitialisée !');
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className =
+                'fixed bottom-5 right-5 z-50 bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-2xl text-xs font-bold shadow-2xl flex items-center space-x-2.5 transition-all transform translate-y-10 opacity-0 border border-slate-800 dark:border-slate-600';
+            toast.innerHTML = `<i class="fas fa-check-circle text-emerald-500"></i><span>${msg}</span>`;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.classList.remove('translate-y-10', 'opacity-0'); }, 50);
+            setTimeout(function() {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(function() { toast.remove(); }, 300);
+            }, 3500);
+        }
+
+        // Exposer les fonctions globalement
+        window.sendMessage = sendMessage;
+        window.sendPredefinedMessage = sendPredefinedMessage;
+        window.clearChat = clearChat;
+        window.copyText = copyText;
+        window.showToast = showToast;
+
+        window.copyValue = function(text, message) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast(message);
+        };
+
+        window.toggleAccordion = function(id) {
             const item = document.getElementById(id);
-            const icon = document.getElementById(`${id}-icon`);
+            const icon = document.getElementById(id + '-icon');
+            if (!item || !icon) return;
             if (item.classList.contains('hidden')) {
                 item.classList.remove('hidden');
-                icon.classList.add('rotate-180');
+                icon.style.transform = 'rotate(180deg)';
             } else {
                 item.classList.add('hidden');
-                icon.classList.remove('rotate-180');
+                icon.style.transform = 'rotate(0deg)';
             }
-        }
+        };
 
-        // Interactive Filter
-        function filterTools() {
+        window.filterTools = function() {
             const query = document.getElementById('skill-search').value.toLowerCase();
             const tags = document.querySelectorAll('.tool-tag');
-            tags.forEach(tag => {
-                if (tag.textContent.toLowerCase().includes(query)) {
+            tags.forEach(function(tag) {
+                const txt = tag.textContent.toLowerCase();
+                if (txt.includes(query)) {
                     tag.classList.remove('opacity-20');
-                    tag.classList.add('scale-105', 'ring-2', 'ring-brand-500/55');
+                    tag.classList.add('highlight');
                 } else {
                     tag.classList.add('opacity-20');
-                    tag.classList.remove('scale-105', 'ring-2', 'ring-brand-500/55');
+                    tag.classList.remove('highlight');
                 }
-                if (query === "") {
-                    tag.classList.remove('opacity-20', 'scale-105', 'ring-2', 'ring-brand-500/55');
+                if (query === '') {
+                    tag.classList.remove('opacity-20', 'highlight');
                 }
             });
-        }
+        };
 
-        // Chatbot clear
-        function clearChat() {
-            chatHistory = [];
-            const chatMessages = document.getElementById('chat-messages');
-            chatMessages.innerHTML = `
-                <div class="flex space-x-3">
-                    <div class="flex-shrink-0 w-8 h-8 rounded-xl bg-slate-900 flex items-center justify-center text-xs font-bold text-white">🤖</div>
-                    <div class="bg-slate-100 rounded-2xl rounded-tl-sm p-3.5 max-w-[85%] text-sm leading-relaxed text-slate-800 shadow-sm border border-slate-200/40">
-                        Discussion réinitialisée ! De quoi souhaitez-vous discuter au sujet de mon parcours ?
-                    </div>
-                </div>
-            `;
-            showToast("Conversation réinitialisée !");
-        }
+        // ================================================================
+        // 2. INITIALISATION (TOUT EST LÀ, EN UN SEUL BLOC)
+        // ================================================================
 
-        // Helper: Normalize query string (remove accents, lowercase, trim)
-        function normalizeText(text) {
-            return text.toLowerCase()
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "")
-                .trim();
-        }
+        document.addEventListener('DOMContentLoaded', function() {
 
-        // 10 Prepared High-Fidelity Tactical Responses (Strictly factual, beautifully formatted, zero-error fallback)
-        function getPreparedResponse(questionId) {
-            switch(questionId) {
-                case 'pourquoi-choisir':
-                    return `**Pourquoi choisir Mahery ?**\n\nMahery réunit une expertise informatique solide (Licence en Informatique) et une vision stratégique de croissance (Marketing & BID Management). Ce profil hybride unique lui permet de concevoir, d'implémenter et de piloter des écosystèmes d'avant-vente et d'attraction clients de pointe.\n\nIl est reconnu pour sa rigueur, son esprit d'analyse et sa capacité à structurer des réponses à forte valeur ajoutée.`;
-                case 'atouts-majeurs':
-                    return `**Ses Atouts & Forces Majeures :**\n\n- **Double Compétence unique** : Une solide base technique en informatique couplée à une expertise fine en Marketing Stratégique et BID Management.\n- **Growth Marketing & Copywriting** : Capacité à élaborer des stratégies d'acquisition et à rédiger des contenus de conversion à forte valeur ajoutée.\n- **Automatisation Tactique** : Expertise avancée dans la mise en œuvre de workflows complexes via n8n (appliquée à ses précédentes expériences).`;
-                case 'parcours-pro':
-                    return `**Son parcours professionnel depuis 2021 :**\n\n- **Depuis Octobre 2025** : Chargé Supports Avant-Vente - Assistant BID Manager chez comete.ai (Connecteo / Groupe AXIAN).\n- **Octobre 2023 - Octobre 2025** : Chargé Marketing et communication digitale chez eTech Consulting.\n- **Octobre 2021 - Octobre 2023** : Content Manager & Copywriter chez eTech Consulting.\n- **Juillet 2021 - Septembre 2021** : Opérateur de découpage magazines chez MI-Kiry Outsourcing.\n- **Janvier 2021 - Juin 2021** : Rédacteur WEB chez MI-Kiry Outsourcing.`;
-                case 'competences-auto':
-                    return `**Ses compétences en automatisation :**\n\nDans le cadre de ses précédentes missions marketing, Mahery a développé une expertise pointue sur la plateforme **n8n**. Il sait concevoir des architectures automatisant l'inbound marketing, la veille stratégique, la prospection par email personnalisée et l'enrichissement de bases de données (Apollo.io, Kaspr).\n\n*Note : Son poste actuel d'Assistant BID Manager chez comete.ai est axé sur l'accompagnement d'offres stratégiques et n'inclut pas d'automatisation.*`;
-                case 'missions-comete':
-                    return `**Ses missions actuelles chez comete.ai :**\n\nEn tant qu'**Assistant BID Manager & Chargé de support avant-vente** chez comete.ai, acteur BPO de nouvelle génération de la société **Connecteo** (filiale télécom du **Groupe AXIAN**), ses missions principales s'articulent autour de :\n\n- Le soutien stratégique et la construction des réponses aux appels d'offres (BID).\n- La réalisation d'études de comptes et le scoring des opportunités.\n- La conception de propositions d'offres et de devis personnalisés d'avant-vente.`;
-                case 'intervention-marketing':
-                    return `**Ses domaines d'intervention en Marketing :**\n\n- Élaboration de stratégies marketing globales et benchmarking concurrentiel.\n- Déploiement de campagnes inbound (payantes ou organiques), SEO technique et SEA (Google Ads, LinkedIn Ads).\n- Création de supports d'attraction (Landing Pages, newsletters, livres blancs et infographies) et copywriting.`;
-                case 'performance-commerciale':
-                    return `**Son accompagnement en performance commerciale :**\n\n- Création de supports de prospection percutants (OnePager, supports d'offres personnalisés).\n- Rédaction de wordings de prospection par mail et séquences de relance.\n- Collecte, qualification et enrichissement de bases de données de prospects (Apollo, Lusha, Kaspr).`;
-                case 'outils-predilection':
-                    return `**Ses outils et logiciels de prédilection :**\n\n- **IA** : ChatGPT, Claude, Perplexity, Gemini, Deepseek, Qwen.ai.\n- **Design & Web** : Canva Pro, Photoshop, Illustrator, Figma, WordPress, Shopify, Prestashop.\n- **CRM & Mailing** : Odoo, HubSpot, Brevo, Woodpecker.\n- **BDD & Prospection** : Apollo.io, Lusha, Kaspr, Decidento, Instant Data Scraper.`;
-                case 'formation-academique':
-                    return `**Ses formations et diplômes :**\n\n- **Licence Professionnelle en Informatique** (Option Réseaux & Systèmes - CNTEMAD Antananarivo).\n- Certifications chez eTech Consulting en **IA & Automatisation** et en **FIGMA, HTML5 & CSS**.\n- Formation en langue Anglaise (Intermediate Level - CNELA Antsahabe).`;
-                case 'nous-contacter':
-                    return `**Comment contacter Mahery Randriamasy :**\n\n- **Téléphone / WhatsApp** : +261 34 38 288 50\n- **E-mail** : randriammaherisoa@gmail.com\n- **LinkedIn** : https://www.linkedin.com/in/randriamasy-mahery/\n\nN'hésitez pas à le contacter directement pour échanger sur vos projets ou opportunités !`;
-                default:
-                    return "Je ne parviens pas à trouver cette information dans le CV de Mahery.";
-            }
-        }
-
-        // Markdown-to-HTML parser with excellent formatting matching dark slate colors (No double breaks / no raw HTML tags in return)
-        function parseBotResponse(text) {
-            let clean = escapeHtml(text);
-
-            // Strong/Bold format: **text**
-            clean = clean.replace(/\*\*(.*?)\*\*/g, '<strong class="font-extrabold text-brand-700">$1</strong>');
-            clean = clean.replace(/__(.*?)__/g, '<strong class="font-extrabold text-brand-700">$1</strong>');
-
-            // Italic format: *text*
-            clean = clean.replace(/\*(.*?)\*/g, '<em class="italic text-slate-600">$1</em>');
-            clean = clean.replace(/_(.*?)_/g, '<em class="italic text-slate-600">$1</em>');
-
-            // Bullets processing line-by-line
-            clean = clean.split('\n').map(line => {
-                const trimmed = line.trim();
-                if (trimmed.startsWith('- ')) {
-                    return `<div class="flex items-start space-x-2 my-1"><span class="text-brand-600 font-black mt-0.5">•</span><span class="text-slate-800">${trimmed.substring(2)}</span></div>`;
-                }
-                if (trimmed.startsWith('• ')) {
-                    return `<div class="flex items-start space-x-2 my-1"><span class="text-brand-600 font-black mt-0.5">•</span><span class="text-slate-800">${trimmed.substring(2)}</span></div>`;
-                }
-                return line;
-            }).join('\n');
-
-            // Process newlines to HTML line breaks last
-            clean = clean.replace(/\n/g, '<br>');
-
-            return clean;
-        }
-
-        // Executed instantly on button click
-        function sendPredefinedMessage(questionId) {
-            const chatMessages = document.getElementById('chat-messages');
-
-            // Render User Turn represented as the question text
-            let userQuestionText = "";
-            switch(questionId) {
-                case 'pourquoi-choisir': userQuestionText = "Pourquoi devrais-je choisir Mahery pour mes projets de croissance ?"; break;
-                case 'atouts-majeurs': userQuestionText = "Quels sont tes atouts et forces majeures ?"; break;
-                case 'parcours-pro': userQuestionText = "Racontez-moi ton parcours professionnel et ton évolution."; break;
-                case 'competences-auto': userQuestionText = "Quelles sont tes compétences et réalisations en automatisation ?"; break;
-                case 'missions-comete': userQuestionText = "Quelles sont tes missions chez comete.ai (Connecteo / AXIAN) ?"; break;
-                case 'intervention-marketing': userQuestionText = "Quels sont tes domaines d'intervention stratégiques en Marketing ?"; break;
-                case 'performance-commerciale': userQuestionText = "Quel est ton accompagnement de performance commerciale ?"; break;
-                case 'outils-predilection': userQuestionText = "Quels sont tes outils et logiciels de prédilection ?"; break;
-                case 'formation-academique': userQuestionText = "Quelles sont tes formations et diplômes académiques ?"; break;
-                case 'nous-contacter': userQuestionText = "Comment puis-je te contacter directement ?"; break;
+            // --- CHATBOT : message d'accueil ---
+            var container = document.getElementById('chat-messages');
+            if (container && container.children.length === 0) {
+                container.innerHTML =
+                    '<div class="flex space-x-3">' +
+                    '<div class="flex-shrink-0 w-8 h-8 rounded-xl bg-gradient-to-br from-brand-700 to-brand-900 flex items-center justify-center text-xs font-bold text-white shadow-md">🤖</div>' +
+                    '<div class="bg-slate-100 dark:bg-slate-700 rounded-2xl rounded-tl-sm p-3.5 max-w-[85%] text-sm leading-relaxed text-slate-800 dark:text-slate-200 shadow-sm border border-slate-200/40 dark:border-slate-600/40">' +
+                    'Bonjour ! Je suis l\'assistant de <strong class="font-bold text-slate-950 dark:text-white">Mahery Randriamasy</strong>. Je réponds de manière concise et factuelle sur la base stricte de son CV. 🚀' +
+                    '<div class="mt-2 text-xs text-brand-700 dark:text-brand-400 font-semibold">Posez une question libre ou cliquez sur l\'une des suggestions ci-dessous :</div>' +
+                    '</div>' +
+                    '</div>';
             }
 
-            const userMsgHtml = `
-                <div class="flex space-x-3 justify-end">
-                    <div class="bg-brand-600 rounded-2xl rounded-tr-sm p-3.5 max-w-[85%] text-sm text-white shadow-md">
-                        ${escapeHtml(userQuestionText)}
-                    </div>
-                    <div class="flex-shrink-0 w-8 h-8 rounded-xl bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-800">👤</div>
-                </div>
-            `;
-            chatMessages.insertAdjacentHTML('beforeend', userMsgHtml);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
+            // --- CHAT : input / send ---
+            var chatInput = document.getElementById('chat-input');
+            var chatSendBtn = document.getElementById('chat-send-btn');
+            if (chatInput && chatSendBtn) {
+                chatSendBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var text = chatInput.value.trim();
+                    if (text) {
+                        sendMessage(text);
+                        chatInput.value = '';
+                        chatInput.focus();
+                    }
+                });
+                chatInput.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        chatSendBtn.click();
+                    }
+                });
+            }
 
-            // Render Loader with dynamic bounce
-            const loadingId = 'loading-' + Date.now();
-            const loadingHtml = `
-                <div class="flex space-x-3" id="${loadingId}">
-                    <div class="flex-shrink-0 w-8 h-8 rounded-xl bg-slate-900 flex items-center justify-center text-xs text-white">🤖</div>
-                    <div class="bg-slate-100 rounded-2xl rounded-tl-sm p-3.5 max-w-[85%] text-sm text-slate-500 flex items-center space-x-1.5 shadow-sm border border-slate-200/40">
-                        <span class="animate-bounce">●</span>
-                        <span class="animate-bounce" style="animation-delay: 0.15s">●</span>
-                        <span class="animate-bounce" style="animation-delay: 0.3s">●</span>
-                    </div>
-                </div>
-            `;
-            chatMessages.insertAdjacentHTML('beforeend', loadingHtml);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
+            // --- BARRE DE PROGRESSION ---
+            var progressBar = document.getElementById('scroll-progress');
+            window.addEventListener('scroll', function() {
+                var scrollTop = window.scrollY;
+                var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                progressBar.style.width = Math.min(progress, 100) + '%';
+            });
 
-            // Fetch exact local factual response instantly
-            setTimeout(() => {
-                const rawReply = getPreparedResponse(questionId);
-                const parsedReply = parseBotResponse(rawReply);
+            // --- REVEAL AU SCROLL ---
+            var revealElements = document.querySelectorAll('.reveal');
+            var observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+            revealElements.forEach(function(el) {
+                observer.observe(el);
+            });
 
-                // Remove Loader
-                const loaderEl = document.getElementById(loadingId);
-                if (loaderEl) loaderEl.remove();
+            // ================================================================
+            //  BOUTON 1 : MODE SOMBRE (THÈME)
+            // ================================================================
+            var themeToggle = document.getElementById('theme-toggle');
+            var themeIcon = document.getElementById('theme-icon');
+            var htmlEl = document.documentElement;
+            var bodyEl = document.body;
 
-                const botMsgHtml = `
-                    <div class="flex space-x-3 group/msg animate-fade-in">
-                        <div class="flex-shrink-0 w-8 h-8 rounded-xl bg-slate-900 flex items-center justify-center text-xs font-bold text-white">🤖</div>
-                        <div class="bg-slate-100 rounded-2xl rounded-tl-sm p-3.5 max-w-[85%] text-sm leading-relaxed text-slate-800 shadow-sm border border-slate-200/40 relative">
-                            <div class="text-slate-800">${parsedReply}</div>
-                            <button onclick="copyText(this, \`${escapeJsString(rawReply)}\`)" class="absolute right-2 bottom-2 p-1.5 rounded-lg bg-slate-200/50 hover:bg-slate-200 text-slate-700 transition opacity-0 group-hover/msg:opacity-100 shadow-sm" title="Copier la réponse">
-                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-                chatMessages.insertAdjacentHTML('beforeend', botMsgHtml);
-                lucide.createIcons();
-                chatMessages.scrollTop = chatMessages.scrollHeight;
-            }, 600);
-        }
+            // Appliquer le thème sauvegardé
+            var savedTheme = localStorage.getItem('theme');
+            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
 
-        function escapeHtml(text) {
-            return text
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-        }
+            if (isDark) {
+                htmlEl.classList.add('dark');
+                bodyEl.classList.add('dark');
+                if (themeIcon) themeIcon.className = 'fas fa-sun';
+            } else {
+                htmlEl.classList.remove('dark');
+                bodyEl.classList.remove('dark');
+                if (themeIcon) themeIcon.className = 'fas fa-moon';
+            }
 
-        function escapeJsString(text) {
-            return text
-                .replace(/\\/g, '\\\\')
-                .replace(/`/g, '\\`')
-                .replace(/\$/g, '\\$')
-                .replace(/"/g, '\\"');
-        }
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('Bouton thème cliqué'); // debug
+                    var currentlyDark = htmlEl.classList.contains('dark');
+                    if (currentlyDark) {
+                        htmlEl.classList.remove('dark');
+                        bodyEl.classList.remove('dark');
+                        if (themeIcon) themeIcon.className = 'fas fa-moon';
+                        localStorage.setItem('theme', 'light');
+                    } else {
+                        htmlEl.classList.add('dark');
+                        bodyEl.classList.add('dark');
+                        if (themeIcon) themeIcon.className = 'fas fa-sun';
+                        localStorage.setItem('theme', 'dark');
+                    }
+                    showToast('Thème ' + (currentlyDark ? 'clair' : 'sombre') + ' activé');
+                });
+            }
+
+            // ================================================================
+            //  BOUTON 2 : MODE CONCENTRÉ
+            // ================================================================
+            var focusToggle = document.getElementById('focus-toggle');
+            var focusText = document.getElementById('focus-text');
+            var sidebar = document.getElementById('sidebar-panel');
+            var content = document.getElementById('content-panel');
+
+            if (focusToggle && sidebar && content) {
+                focusToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('Bouton concentré cliqué'); // debug
+                    // Vérifier si la sidebar est visible
+                    var isVisible = sidebar.classList.contains('lg:col-span-4') && !sidebar.classList
+                        .contains('hidden');
+
+                    if (isVisible) {
+                        // Masquer
+                        sidebar.classList.remove('lg:col-span-4', 'opacity-100', 'translate-x-0');
+                        sidebar.classList.add('hidden', 'opacity-0', '-translate-x-8');
+                        content.classList.remove('lg:col-span-8');
+                        content.classList.add('lg:col-span-12');
+                        if (focusText) focusText.textContent = 'Afficher le profil';
+                        focusToggle.classList.add('bg-brand-100', 'dark:bg-brand-900/30');
+                        focusToggle.classList.remove('bg-slate-100/80', 'dark:bg-slate-800/80');
+                        showToast('Mode Concentré activé : lecture optimisée.');
+                    } else {
+                        // Afficher
+                        sidebar.classList.remove('hidden', 'opacity-0', '-translate-x-8');
+                        sidebar.classList.add('lg:col-span-4', 'opacity-100', 'translate-x-0');
+                        content.classList.remove('lg:col-span-12');
+                        content.classList.add('lg:col-span-8');
+                        if (focusText) focusText.textContent = 'Mode Concentré';
+                        focusToggle.classList.remove('bg-brand-100', 'dark:bg-brand-900/30');
+                        focusToggle.classList.add('bg-slate-100/80', 'dark:bg-slate-800/80');
+                        showToast('Profil restauré.');
+                    }
+                });
+            }
+
+            // ================================================================
+            //  THREE.JS (fond 3D)
+            // ================================================================
+            (function initThree() {
+                var container = document.getElementById('canvas-3d-bg');
+                if (!container) return;
+                if (typeof THREE === 'undefined') return;
+                var width = container.clientWidth || window.innerWidth;
+                var height = 450;
+
+                var scene = new THREE.Scene();
+                var camera = new THREE.PerspectiveCamera(60, width / height, 1, 1000);
+                camera.position.z = 400;
+
+                var renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+                renderer.setSize(width, height);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                container.appendChild(renderer.domElement);
+
+                var count = 80;
+                var geometry = new THREE.BufferGeometry();
+                var positions = new Float32Array(count * 3);
+                for (var i = 0; i < count; i++) {
+                    positions[i * 3] = (Math.random() - 0.5) * 800;
+                    positions[i * 3 + 1] = (Math.random() - 0.5) * 450;
+                    positions[i * 3 + 2] = (Math.random() - 0.5) * 400;
+                }
+                geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+                var material = new THREE.PointsMaterial({
+                    color: 0x0284c7,
+                    size: 3.5,
+                    transparent: true,
+                    opacity: 0.7,
+                    blending: THREE.AdditiveBlending,
+                });
+                var particles = new THREE.Points(geometry, material);
+                scene.add(particles);
+
+                var mouseX = 0,
+                    mouseY = 0;
+                window.addEventListener('mousemove', function(e) {
+                    mouseX = (e.clientX - window.innerWidth / 2) * 0.1;
+                    mouseY = (e.clientY - window.innerHeight / 2) * 0.1;
+                });
+
+                function animate() {
+                    requestAnimationFrame(animate);
+                    var pos = particles.geometry.attributes.position.array;
+                    for (var i = 0; i < count; i++) {
+                        pos[i * 3] += (Math.sin(Date.now() * 0.001 + i) * 0.04);
+                        pos[i * 3 + 1] += (Math.cos(Date.now() * 0.001 + i) * 0.04);
+                        if (Math.abs(pos[i * 3]) > 400) pos[i * 3] *= -0.95;
+                        if (Math.abs(pos[i * 3 + 1]) > 225) pos[i * 3 + 1] *= -0.95;
+                    }
+                    particles.geometry.attributes.position.needsUpdate = true;
+
+                    camera.position.x += (mouseX - camera.position.x) * 0.04;
+                    camera.position.y += (-mouseY - camera.position.y) * 0.04;
+                    camera.lookAt(scene.position);
+                    renderer.render(scene, camera);
+                }
+                animate();
+
+                window.addEventListener('resize', function() {
+                    var w = container.clientWidth || window.innerWidth;
+                    var h = 450;
+                    camera.aspect = w / h;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(w, h);
+                });
+            })();
+
+        }); // fin DOMContentLoaded
     </script>
 </body>
 </html>
