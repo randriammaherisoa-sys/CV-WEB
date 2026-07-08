@@ -60,7 +60,7 @@
     </script>
 
     <style>
-        /* --- Styles (inchangés) --- */
+        /* --- STYLES GLOBAUX --- */
         * {
             scroll-behavior: smooth;
         }
@@ -314,13 +314,73 @@
             background: linear-gradient(135deg, #38bdf8, #0284c7);
         }
 
-        .badge-gradient {
-            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
-            border: 1px solid #bae6fd;
+        /* Boutons CTA stylisés - version compacte */
+        .btn-cta {
+            position: relative;
+            overflow: hidden;
+            border: none;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 8px 30px rgba(14, 165, 233, 0.25);
+            font-size: 0.875rem;
+            padding: 0.6rem 1.5rem;
+            border-radius: 14px;
         }
-        body.dark .badge-gradient {
-            background: linear-gradient(135deg, #1e293b, #334155);
-            border-color: #475569;
+        .btn-cta::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent 60%);
+            pointer-events: none;
+        }
+        .btn-cta:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(14, 165, 233, 0.4);
+        }
+        .btn-cta:active {
+            transform: scale(0.97);
+        }
+
+        .btn-cta-phone {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            color: #0f172a;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+        .btn-cta-phone:hover {
+            background: linear-gradient(135deg, #ffffff, #e2e8f0);
+            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.12);
+        }
+        body.dark .btn-cta-phone {
+            background: linear-gradient(135deg, #334155, #1e293b);
+            color: #f1f5f9;
+        }
+        body.dark .btn-cta-phone:hover {
+            background: linear-gradient(135deg, #475569, #1e293b);
+        }
+
+        .btn-cta-email {
+            background: linear-gradient(135deg, #0ea5e9, #0369a1);
+            color: white;
+        }
+        .btn-cta-email:hover {
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+        }
+
+        .btn-cta-linkedin {
+            background: linear-gradient(135deg, #0077b5, #004a7c);
+            color: white;
+        }
+        .btn-cta-linkedin:hover {
+            background: linear-gradient(135deg, #0088cc, #005e8c);
+        }
+
+        .btn-cta .icon {
+            font-size: 1rem;
+            transition: transform 0.3s ease;
+        }
+        .btn-cta:hover .icon {
+            transform: scale(1.1) rotate(-5deg);
         }
 
         @media print {
@@ -371,18 +431,15 @@
             </div>
 
             <div class="flex items-center space-x-3">
-                <!-- Bouton 1 : Thème -->
                 <button id="theme-toggle" class="p-2 rounded-xl bg-slate-100/80 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-all text-xs font-semibold" title="Basculer le thème">
                     <i class="fas fa-moon" id="theme-icon"></i>
                 </button>
 
-                <!-- Bouton 2 : Mode concentré -->
                 <button id="focus-toggle" class="flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-slate-100/80 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-all text-xs font-semibold" title="Masquer le profil pour maximiser la lecture">
                     <i class="fas fa-book-open"></i>
                     <span class="hidden sm:inline" id="focus-text">Mode Concentré</span>
                 </button>
 
-                <!-- Bouton 3 : Impression PDF -->
                 <button onclick="window.print()" class="flex items-center space-x-2 px-4 py-2.5 rounded-xl btn-gradient text-white text-sm font-semibold">
                     <i class="fas fa-print"></i>
                     <span class="hidden sm:inline">Exporter en PDF</span>
@@ -403,7 +460,7 @@
             <!-- ====== COLONNE GAUCHE ====== -->
             <div id="sidebar-panel" class="lg:col-span-4 space-y-8 transition-all duration-500 transform opacity-100 translate-x-0">
 
-                <!-- CARTE PROFIL (contenu réduit pour lisibilité, mais complet dans le code final) -->
+                <!-- CARTE PROFIL -->
                 <div class="glass-card p-6 text-center relative overflow-hidden transition-all duration-300 group hover:shadow-premium-hover reveal">
                     <img src="https://i.imgur.com/1ST7ObC.png" class="absolute top-0 left-0 w-full h-36 object-cover opacity-80" alt="Couverture" />
                     <div class="absolute top-0 left-0 w-full h-36 bg-gradient-to-b from-transparent via-transparent to-white dark:to-slate-800"></div>
@@ -478,7 +535,7 @@
                     </div>
                 </div>
 
-                <!-- LANGUES & FORMATIONS -->
+                <!-- LANGUES -->
                 <div class="glass-card p-6 space-y-6 reveal">
                     <div>
                         <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center space-x-2">
@@ -498,7 +555,7 @@
                             <div>
                                 <div class="flex justify-between text-xs font-semibold mb-1">
                                     <span class="dark:text-slate-300">Anglais</span>
-                                    <span class="text-slate-500 dark:text-slate-400">Intermédiaire (3/5)</span>
+                                    <span class="text-slate-500 dark:text-slate-400">Intermédiaire (B2)</span>
                                 </div>
                                 <div class="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
                                     <div class="bg-gradient-to-r from-brand-400 to-brand-600 h-full w-[60%] rounded-full"></div>
@@ -506,6 +563,10 @@
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- FORMATIONS -->
+                <div class="glass-card p-6 space-y-6 reveal">
                     <div class="border-t border-slate-100 dark:border-slate-700 pt-6">
                         <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center space-x-2 mb-4">
                             <i class="fas fa-graduation-cap text-brand-500"></i>
@@ -532,7 +593,7 @@
                     </div>
                 </div>
 
-                <!-- OUTILS -->
+                <!-- OUTILS DE PRÉDILECTION -->
                 <div class="glass-card p-6 space-y-6 reveal">
                     <div>
                         <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center space-x-2 mb-4">
@@ -625,7 +686,7 @@
                     </div>
                 </div>
 
-                <!-- QUALITÉS HUMAINES -->
+                <!-- ====== QUALITÉS HUMAINES & ATOUTS ====== -->
                 <div class="glass-card p-6 space-y-4 reveal">
                     <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center space-x-2 mb-4">
                         <i class="fas fa-award text-brand-500"></i>
@@ -740,13 +801,14 @@
                     </div>
                 </div>
 
-                <!-- ACCORDÉONS -->
+                <!-- DOMAINES D'INTERVENTION (Accordéons) -->
                 <div class="glass-card p-6 md:p-8 hover:shadow-premium-hover transition-all duration-300 reveal">
                     <h2 class="text-xl font-extrabold text-slate-900 dark:text-white flex items-center space-x-3 mb-6">
                         <i class="fas fa-layer-group text-brand-500"></i>
                         <span>Domaines d'Intervention</span>
                     </h2>
                     <div class="space-y-4">
+                        <!-- Acc 1 -->
                         <div class="border border-slate-100 dark:border-slate-700 rounded-2xl overflow-hidden group">
                             <button onclick="window.toggleAccordion('acc-marketing')" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-800 dark:text-slate-200 hover:bg-brand-50/50 dark:hover:bg-brand-900/10 transition">
                                 <span class="flex items-center space-x-3">
@@ -769,6 +831,7 @@
                                 </ul>
                             </div>
                         </div>
+                        <!-- Acc 2 -->
                         <div class="border border-slate-100 dark:border-slate-700 rounded-2xl overflow-hidden group">
                             <button onclick="window.toggleAccordion('acc-sales')" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-800 dark:text-slate-200 hover:bg-brand-50/50 dark:hover:bg-brand-900/10 transition">
                                 <span class="flex items-center space-x-3">
@@ -789,6 +852,7 @@
                                 </ul>
                             </div>
                         </div>
+                        <!-- Acc 3 -->
                         <div class="border border-slate-100 dark:border-slate-700 rounded-2xl overflow-hidden group">
                             <button onclick="window.toggleAccordion('acc-comm')" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-800 dark:text-slate-200 hover:bg-brand-50/50 dark:hover:bg-brand-900/10 transition">
                                 <span class="flex items-center space-x-3">
@@ -812,6 +876,7 @@
                                 </ul>
                             </div>
                         </div>
+                        <!-- Acc 4 -->
                         <div class="border border-slate-100 dark:border-slate-700 rounded-2xl overflow-hidden group">
                             <button onclick="window.toggleAccordion('acc-others')" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-800 dark:text-slate-200 hover:bg-brand-50/50 dark:hover:bg-brand-900/10 transition">
                                 <span class="flex items-center space-x-3">
@@ -905,6 +970,60 @@
                     </div>
                 </div>
 
+                <!-- ================================================================ -->
+                <!-- ====== CTA BLOC – HAUTEUR AUGMENTÉE POUR ALIGNEMENT ====== -->
+                <!-- ================================================================ -->
+                <section class="no-print relative overflow-hidden rounded-2xl shadow-2xl mt-6 reveal min-h-[300px] flex items-center">
+                    <!-- Image d'arrière-plan -->
+                    <div class="absolute inset-0 z-0">
+                        <img src="https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Marketing digital et IA - collaboration" 
+                             class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-gradient-to-r from-brand-900/80 via-brand-700/70 to-brand-500/50 backdrop-blur-sm"></div>
+                    </div>
+
+                    <!-- Contenu du CTA (version compacte mais plus haute) -->
+                    <div class="relative z-10 w-full px-6 py-10 md:py-14 md:px-10 text-center text-white">
+                        <!-- Titre -->
+                        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-2 drop-shadow-xl">
+                            Parlons de vos <span class="bg-gradient-to-r from-brand-200 via-white to-brand-200 bg-clip-text text-transparent">projets d'envergure</span>
+                        </h2>
+
+                        <!-- Sous-titre -->
+                        <p class="text-sm md:text-base text-white/80 max-w-xl mx-auto mb-5 leading-relaxed">
+                            Stratégie, automatisation, contenu ou avant-vente — ensemble, structurons votre croissance durable.
+                        </p>
+
+                        <!-- Boutons de contact -->
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <a href="tel:+261343828850" 
+                               class="btn-cta btn-cta-phone inline-flex items-center gap-2.5">
+                                <i class="fas fa-phone-alt icon"></i>
+                                <span class="font-bold">+261 34 38 288 50</span>
+                            </a>
+
+                            <a href="mailto:randriammaherisoa@gmail.com" 
+                               class="btn-cta btn-cta-email inline-flex items-center gap-2.5">
+                                <i class="fas fa-envelope icon"></i>
+                                <span class="font-bold">randriammaherisoa@gmail.com</span>
+                            </a>
+
+                            <a href="https://www.linkedin.com/in/randriamasy-mahery/" target="_blank" 
+                               class="btn-cta btn-cta-linkedin inline-flex items-center gap-2.5">
+                                <i class="fab fa-linkedin icon"></i>
+                                <span class="font-bold">LinkedIn</span>
+                            </a>
+                        </div>
+
+                        <!-- Modalités (compactes) -->
+                        <div class="mt-5 flex flex-wrap items-center justify-center gap-3 text-xs text-white/60">
+                            <span class="flex items-center gap-1.5"><i class="fas fa-briefcase text-brand-300 text-[10px]"></i> Freelance / CDI</span>
+                            <span class="flex items-center gap-1.5"><i class="fas fa-laptop text-brand-300 text-[10px]"></i> Télétravail / présentiel</span>
+                            <span class="flex items-center gap-1.5"><i class="fas fa-clock text-brand-300 text-[10px]"></i> Immédiat</span>
+                        </div>
+                    </div>
+                </section>
+
             </div>
         </div>
     </main>
@@ -919,7 +1038,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
         // ================================================================
-        // 1. FONCTIONS CHATBOT (inchangées)
+        // FONCTIONS CHATBOT (inchangées)
         // ================================================================
 
         function normalizeText(text) {
@@ -931,7 +1050,7 @@
 
         function getPreparedResponse(questionId) {
             const responses = {
-                'pourquoi-choisir': '**Pourquoi choisir Mahery ?**\n\nMahery réunit une double compétence unique : une solide base technique en informatique (Licence Professionnelle en Informatique, Réseaux & Systèmes) et une vision stratégique pointue en Marketing & BID Management.\n\n✔ **Profil hybride** : Il conçoit et pilote des écosystèmes d\'avant-vente et d\'attraction clients de pointe.\n✔ **Rigueur & Analyse** : Reconnu pour sa précision, son esprit de synthèse et sa capacité à structurer des réponses à forte valeur ajoutée.\n✔ **Automatisation** : Expert dans la mise en œuvre de workflows complexes via n8n, il optimise les processus marketing et commerciaux.',
+                'pourquoi-choisir': '**Pourquoi choisir Mahery ?**\n\nMahery réunit une double compétence unique : une solide base technique en informatique (Licence Professionnelle en Informatique, Réseaux & Systèmes) et une vision stratégique pointue en Marketing & BID Management.\n\n✔ **Profil hybride** : Il conçoit et pilote des écosystèmes d\'avant-vente et d\'attraction clients de pointe.\n✔ **Rigueur & Analyse** : Reconnu pour sa précision, son esprit de synthèse et sa capacité à structurer des réponses à forte valeur ajoutée.\n✔ **Automatisation** : Expert dans la mise en œuvre de workflows complexes via n8n.',
                 'atouts-majeurs': '**Ses Atouts & Forces Majeures :**\n\n- **Double Compétence unique** : Informatique (Réseaux & Systèmes) + Marketing Stratégique et BID Management.\n- **Growth Marketing & Copywriting** : Élaboration de stratégies d\'acquisition et rédaction de contenus de conversion à forte valeur ajoutée.\n- **Automatisation Tactique** : Expertise avancée sur n8n pour l\'inbound marketing, la veille stratégique, la prospection personnalisée et l\'enrichissement de bases de données (Apollo.io, Kaspr).\n- **Soft Skills** : Rigueur & Précision (95%), Esprit d\'Analyse & Synthèse (90%), Force de Proposition (85%), Travail d\'Équipe (95%).',
                 'parcours-pro': '**Son parcours professionnel depuis 2021 :**\n\n- **Depuis Octobre 2025** : Chargé Supports Avant-Vente - Assistant BID Manager chez **comete.ai (Connecteo / Groupe AXIAN)**.\n  *Préparation des réponses aux appels d\'offres (BID), analyses de comptes, scoring des opportunités, propositions et devis personnalisés.*\n\n- **Octobre 2023 - Octobre 2025** : Chargé Marketing et communication digitale chez **eTech Consulting**.\n  *Campagnes inbound, newsletters, workflows n8n, gestion sémantique SEO.*\n\n- **Octobre 2021 - Octobre 2023** : Content Manager & Copywriter chez **eTech Consulting**.\n  *Conception éditoriale, OnePagers, lead magnets, rédaction sémantique optimisée.*\n\n- **Juillet 2021 - Septembre 2021** : Opérateur de découpage magazines chez **MI-Kiry Outsourcing**.\n\n- **Janvier 2021 - Juin 2021** : Rédacteur WEB chez **MI-Kiry Outsourcing**.',
                 'competences-auto': '**Ses compétences en automatisation :**\n\nMahery est un expert de la plateforme **n8n**. Il maîtrise la conception d\'architectures automatisées pour :\n\n- L\'**inbound marketing** et l\'attraction de leads.\n- La **veille stratégique** et concurrentielle.\n- La **prospection par email** personnalisée et les séquences de relance.\n- L\'**enrichissement de bases de données** (Apollo.io, Kaspr, Lusha).\n- L\'intégration avec les outils CRM (HubSpot, Odoo, Brevo) et les plateformes de mailing.',
@@ -1153,7 +1272,6 @@
             }, 3500);
         }
 
-        // Exposer les fonctions globalement
         window.sendMessage = sendMessage;
         window.sendPredefinedMessage = sendPredefinedMessage;
         window.clearChat = clearChat;
@@ -1202,7 +1320,7 @@
         };
 
         // ================================================================
-        // 2. INITIALISATION (TOUT EST LÀ, EN UN SEUL BLOC)
+        // 2. INITIALISATION
         // ================================================================
 
         document.addEventListener('DOMContentLoaded', function() {
@@ -1271,7 +1389,6 @@
             var htmlEl = document.documentElement;
             var bodyEl = document.body;
 
-            // Appliquer le thème sauvegardé
             var savedTheme = localStorage.getItem('theme');
             var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
             var isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
@@ -1289,7 +1406,6 @@
             if (themeToggle) {
                 themeToggle.addEventListener('click', function(e) {
                     e.preventDefault();
-                    console.log('Bouton thème cliqué'); // debug
                     var currentlyDark = htmlEl.classList.contains('dark');
                     if (currentlyDark) {
                         htmlEl.classList.remove('dark');
@@ -1317,13 +1433,10 @@
             if (focusToggle && sidebar && content) {
                 focusToggle.addEventListener('click', function(e) {
                     e.preventDefault();
-                    console.log('Bouton concentré cliqué'); // debug
-                    // Vérifier si la sidebar est visible
                     var isVisible = sidebar.classList.contains('lg:col-span-4') && !sidebar.classList
                         .contains('hidden');
 
                     if (isVisible) {
-                        // Masquer
                         sidebar.classList.remove('lg:col-span-4', 'opacity-100', 'translate-x-0');
                         sidebar.classList.add('hidden', 'opacity-0', '-translate-x-8');
                         content.classList.remove('lg:col-span-8');
@@ -1333,7 +1446,6 @@
                         focusToggle.classList.remove('bg-slate-100/80', 'dark:bg-slate-800/80');
                         showToast('Mode Concentré activé : lecture optimisée.');
                     } else {
-                        // Afficher
                         sidebar.classList.remove('hidden', 'opacity-0', '-translate-x-8');
                         sidebar.classList.add('lg:col-span-4', 'opacity-100', 'translate-x-0');
                         content.classList.remove('lg:col-span-12');
